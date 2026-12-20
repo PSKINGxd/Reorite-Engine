@@ -6,6 +6,12 @@
 #include <windows.h>
 #include <string>
 
+#define ERROR MB_ICONERROR
+#define EXCLAMATION MB_ICONEXCLAMATION
+#define ICONOK MB_ICONOK
+#define WARNING MB_ICONWARNING
+#define INFO MB_ICONINFORMATION
+
 inline static LPCSTR Lname = "Reorite Backend"; // LPCSTR String Renderer Name
 
 inline static SDL_Window* window = nullptr;

@@ -19,14 +19,14 @@ namespace Reorite{
             void Load(const char* path){ /* Load Image from the Given Path. Should not be Loaded Twice either Memory Leak Can Happen */
                 image = IMG_Load(path);
                 if(!image){
-                    Reorite::msgBoxA(IMG_GetError());
+                    Reorite::msgBoxA(IMG_GetError(), WARNING);
                     return;
                 }
 
                 tex = SDL_CreateTextureFromSurface(renderer, image);
                 SDL_FreeSurface(image);
                 if(!tex){
-                    Reorite::msgBoxA(SDL_GetError());
+                    Reorite::msgBoxA(SDL_GetError(), WARNING);
                 }
             }
 
