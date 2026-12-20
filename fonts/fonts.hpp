@@ -25,12 +25,15 @@ namespace ReoriteText{
             surface = TTF_RenderText_Blended(font, text, color);
             if(!surface){
                 Reorite::msgBoxA(SDL_GetError());
-                SDL_FreeSurface(surface);
-                surface = nullptr;
                 return false;
             }
 
             fontTex = SDL_CreateTextureFromSurface(renderer, surface);
+            if(!fontTex){
+                SDL_FreeSurface(surface);
+                surface = nullptr;
+                return false;
+            }
             SDL_FreeSurface(surface);
             surface = nullptr;
 
