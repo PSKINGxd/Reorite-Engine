@@ -97,6 +97,8 @@ This section records important technical decisions, development observations, an
 | 0.0.6 | Additional initialization steps |
 | 0.1.0 | Image loading and cleanup improvements |
 | 0.1.1 | Added Keyboard & Mouse Input(BETA PHASE) |
+| 0.1.2 | Made Font Rendering System |
+| 0.1.3 | Change Error Mark to Warning in some Areas |
 
 ---
 
