@@ -3,7 +3,6 @@
 **Reorite Engine** is an open-source, code-first Visual Novel Engine project inspired by Ren'Py, built using C++ and SDL2.
 
 > **Development Status:** Under Development  
-> **Current Version:** 0.1.0
 
 Reorite focuses on providing a simple, code-oriented API for creating visual novels and 2D applications.
 
@@ -428,7 +427,7 @@ It currently uses SDL2_image for PNG loading.
 
 For setup, usage examples, drawing dimensions and cleanup, see:
 
-**[Image Loading Documentation](IMAGE_LOADING.md)**
+**[Image Loading Documentation](Image%20Example/IMAGE_DOC.md)**
 
 ## 14. Current Limitations
 
