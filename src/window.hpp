@@ -26,12 +26,12 @@ namespace Reorite{
             if(saveConfig) ReoriteSystem::Save();
 
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
-                Reorite::msgBoxA("Video Initialization Failed");
+                Reorite::msgBoxA(SDL_GetError());
                 return false;
             }
 
             if((IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG) == 0){
-                Reorite::errorCleanup("Image Init Failed");
+                Reorite::errorCleanup(IMG_GetError());
                 return false;
             }
 
