@@ -14,6 +14,10 @@ int main(){
     Reorite::Image::Texture image;
     image.Load("docs/reorite-engine-logo.png"); // Maintain only PNG Will Work
 
+    Reorite::Color::colorR = 255;
+    Reorite::Color::colorG = 255;
+    Reorite::Color::colorB = 255;
+
     Reorite::MainRectColor::colorR = 255;   //}
     Reorite::MainRectColor::colorG = 100;   //} Rectangle Main Color
     Reorite::MainRectColor::colorB = 50;    //}
