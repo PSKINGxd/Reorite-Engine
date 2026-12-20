@@ -1,5 +1,9 @@
 # Reorite Engine Changelog
 
+## Version 0.1.3 - PREPARING FOR FULL STABLE RELEASE
+### FIXED
+- Change the Error mark to Warning in some Areas
+
 ## Version 0.1.2 - PREPARING FOR FULL STABLE RELEASE
 - Added Font Rendering System
 
