@@ -17,7 +17,7 @@ Features currently being developed or improved.
 - [x] JSON Configuration Save & Load
 - [x] Basic 2D Drawing API
 - [x] PNG Image Loading
-- [ ] Image Resource Management
+- [x] Image Resource Management
 - [ ] Improved Error Handling
 - [ ] Renderer Optimization
 
@@ -37,7 +37,7 @@ Features planned for future development.
 - [ ] Character Management
 - [ ] Background Management
 - [ ] Scene Management
-- [ ] Text Rendering
+- [x] Text Rendering
 - [ ] Audio System
 - [ ] Save and Load Game Progress
 
