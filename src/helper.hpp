@@ -5,19 +5,17 @@
 #include <windows.h>
 #include <string>
 
-inline static LPCSTR Lname = "Reorite Backend";
+inline static LPCSTR Lname = "Reorite Backend"; // LPCSTR String Renderer Name
 
 inline static SDL_Window* window = nullptr;
 inline static SDL_Renderer* renderer = nullptr;
 
 namespace Reorite{ /* Gives Useful Reorite Engine Functions */
-    static void msgBoxA(LPCSTR msg = "ERROR", UINT type = MB_ICONERROR){ /* Message Box, For Windows OS*/
+    static void msgBoxA(LPCSTR msg = "ERROR", UINT type = MB_ICONERROR){ /* Message Box, For Windows OS */
         MessageBoxA(NULL, msg, Lname, type);
     }
 
-    static void errorCleanup(LPCSTR msg, SDL_Window* window = nullptr, SDL_Renderer* renderer = nullptr, bool termination = true){
-        /* Error CleanUp, If Error Found or in any condition where error can be fount run this there 
-        with the given parameters to clean memory & return*/
+    static void errorCleanup(LPCSTR msg, SDL_Window* window = nullptr, SDL_Renderer* renderer = nullptr, bool termination = true){/* Error CleanUp, If Error Found or in any condition where error can be fount run this there with the given parameters to clean memory & return*/
         msgBoxA(msg);
         if(renderer) SDL_DestroyRenderer(renderer);
         if(window) SDL_DestroyWindow(window);
