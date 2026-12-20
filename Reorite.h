@@ -15,6 +15,8 @@
 #include "lib/drawing.hpp"
 #include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
+
+// Image Files
 #include "lib/loadimage.hpp"
 
 // Source Files

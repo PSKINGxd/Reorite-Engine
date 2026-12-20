@@ -50,6 +50,10 @@ namespace Reorite{
                 if(tex) SDL_DestroyTexture(tex);
                 tex = nullptr;
             }
+
+            ~Texture(){
+                Unload();
+            }
         };
     }
 }
