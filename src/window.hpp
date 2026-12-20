@@ -3,6 +3,7 @@
 #define SDL_MAIN_HANDLED
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL2/SDL_ttf.h>
 #include <string>
 
 #include "helper.hpp"
@@ -13,8 +14,8 @@ inline SDL_Event e;
 
 namespace Reorite{
     class Start : private ReoriteInit{
-    public:
-        static bool Init(bool saveConfig = true, bool loadConfig = false){ /* Initialize All Functions & Return True if init successes! */
+    private:
+        static bool INIT(bool& loadConfig, bool& saveConfig){
             bool REOINIT = ReoriteInit::Initializer();
             if(!REOINIT){
                 Reorite::msgBoxA("Initialization Process Failed");
@@ -30,11 +31,18 @@ namespace Reorite{
             }
 
             if((IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG) == 0){
-                Reorite::msgBoxA(IMG_GetError());
-                IMG_Quit();
-                SDL_Quit();
+                Reorite::errorCleanup("Image Init Failed");
                 return false;
             }
+
+            if(TTF_Init() == -1){
+                Reorite::errorCleanup(TTF_GetError());
+                return false;
+            }
+        }
+    public:
+        static bool Init(bool saveConfig = true, bool loadConfig = false){ /* Initialize All Functions & Return True if init successes! */
+            Reorite::Start::INIT(loadConfig, saveConfig);
 
             window = SDL_CreateWindow(Reorite::Window::name.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Reorite::Window::width, Reorite::Window::height, SDL_WINDOW_SHOWN);
             if(!window){
