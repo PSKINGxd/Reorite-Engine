@@ -36,8 +36,8 @@ int main(){
         Reorite::Draw::Circle(450, 200, 50);
         Reorite::Draw::FilledCircle(600, 200, 50);
 
-        image.Draw(500, 100); // x, y location
-        // image.Draw(500, 100, 800, 600) x, y, w, h dimentions
+        // image.Draw(100, 100); // x, y location
+        image.Draw(500, 100, 800, 800); // x, y, w, h dimentions
 
         Reorite::Render();
     }

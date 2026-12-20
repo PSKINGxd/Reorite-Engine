@@ -20,6 +20,9 @@ namespace Reorite{
                 Reorite::msgBoxA("Initialization Process Failed");
                 return REOINIT;
             }
+            
+            if(loadConfig) ReoriteSystem::Load();
+            if(saveConfig) ReoriteSystem::Save();
 
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
                 Reorite::msgBoxA("Video Initialization Failed");
@@ -44,9 +47,6 @@ namespace Reorite{
                 Reorite::errorCleanup("Renderer Failed", window);
                 return false;
             }
-
-            if(loadConfig) ReoriteSystem::Load();
-            if(saveConfig) ReoriteSystem::Save();
 
             return true;
         }
