@@ -21,6 +21,9 @@
 #include "src/window.hpp"
 #include "src/helper.hpp"
 
+// font Files
+#include "fonts/fonts.hpp"
+
 namespace Reorite{
     class About{
     public:
