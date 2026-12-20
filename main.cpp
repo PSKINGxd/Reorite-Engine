@@ -18,10 +18,6 @@ int main(){
     text.color = {255, 255, 255};
     text.Load("docs/Roboto-Regular.ttf", 24, "HELLO from REORITE FONT RENDERER");
 
-    Reorite::Color::colorR = 255; //}
-    Reorite::Color::colorG = 255; //}- Background Color
-    Reorite::Color::colorB = 255; //}
-
     Reorite::MainRectColor::colorR = 255;   //}
     Reorite::MainRectColor::colorG = 100;   //} Rectangle Main Color
     Reorite::MainRectColor::colorB = 50;    //}
@@ -48,7 +44,7 @@ int main(){
         image.Draw(500, 100, 800, 800); // x, y, w, h dimentions
 
         //Font Renderer
-        text.Draw(600, 2);
+        text.Draw(60, 2);
 
         Reorite::Render();
     }
