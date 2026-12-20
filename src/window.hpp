@@ -65,6 +65,7 @@ namespace Reorite{
         SDL_DestroyWindow(window);
         renderer =nullptr;
         window = nullptr;
+        TTF_Quit();
         IMG_Quit();
         SDL_Quit();
     }

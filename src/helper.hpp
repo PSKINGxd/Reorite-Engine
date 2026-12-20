@@ -23,6 +23,7 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         renderer = nullptr;
         window = nullptr;
         if(termination){ 
+            TTF_Quit();
             IMG_Quit();
             SDL_Quit();
         };
