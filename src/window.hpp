@@ -39,6 +39,8 @@ namespace Reorite{
                 Reorite::errorCleanup(TTF_GetError());
                 return false;
             }
+
+            return true;
         }
     public:
         static bool Init(bool saveConfig = true, bool loadConfig = false){ /* Initialize All Functions & Return True if init successes! */
