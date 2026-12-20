@@ -96,6 +96,7 @@ This section records important technical decisions, development observations, an
 | 0.0.5 | Initializer and JSON Save/Load |
 | 0.0.6 | Additional initialization steps |
 | 0.1.0 | Image loading and cleanup improvements |
+| 0.1.1 | Added Keyboard & Mouse Input(BETA PHASE) |
 
 ---
 
