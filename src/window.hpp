@@ -44,7 +44,9 @@ namespace Reorite{
         }
     public:
         static bool Init(bool saveConfig = true, bool loadConfig = false){ /* Initialize All Functions & Return True if init successes! */
-            Reorite::Start::INIT(loadConfig, saveConfig);
+            if(!Reorite::Start::INIT(loadConfig, saveConfig)){
+                return Reorite::Start::INIT();
+            }
 
             window = SDL_CreateWindow(Reorite::Window::name.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Reorite::Window::width, Reorite::Window::height, SDL_WINDOW_SHOWN);
             if(!window){
