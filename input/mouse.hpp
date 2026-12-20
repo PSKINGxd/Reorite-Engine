@@ -10,7 +10,7 @@ namespace Reorite{
     public:
         static void FuncExampleKeys(){
             if(e.type == SDL_MOUSEBUTTONDOWN){
-                if(e.type == SDL_BUTTON_LEFT){
+                if(e.button.button == SDL_BUTTON_LEFT){
                     Reorite::Color::colorR = 255;
                     Reorite::Color::colorG = 0;
                     Reorite::Color::colorB = 0;
@@ -18,7 +18,7 @@ namespace Reorite{
                     SDL_RenderSetVSync(renderer, Reorite::System::Vsync);
                     SDL_Log("Mouse Left Clicked");
                 }
-                if(e.type == SDL_BUTTON_RIGHT){
+                if(e.button.button == SDL_BUTTON_RIGHT){
                     Reorite::Color::colorR = 0;
                     Reorite::Color::colorG = 255;
                     Reorite::Color::colorB = 0;
