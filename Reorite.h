@@ -17,7 +17,7 @@
 #include "lib/saveload.hpp"
 
 // Image Files
-#include "lib/loadimage.hpp"
+#include "image/loadimage.hpp"
 
 // Source Files
 #include "src/window.hpp"
