@@ -14,6 +14,10 @@ int main(){
     Reorite::Image::Texture image;
     image.Load("docs/reorite-engine-logo.png"); // Maintain only PNG Will Work
 
+    ReoriteText::Font text;
+    text.color = {255, 255, 255};
+    text.Load("docs/Roboto-Regular.ttf", 24, "HELLO from REORITE FONT RENDERER");
+
     Reorite::Color::colorR = 255; //}
     Reorite::Color::colorG = 255; //}- Background Color
     Reorite::Color::colorB = 255; //}
@@ -43,9 +47,13 @@ int main(){
         // image.Draw(100, 100); // x, y location
         image.Draw(500, 100, 800, 800); // x, y, w, h dimentions
 
+        //Font Renderer
+        text.Draw(600, 2);
+
         Reorite::Render();
     }
 
+    text.Cleanup(); // Aleays Cleanup after Drawing to Release Used Resources
     image.Unload(); // Always Unload after Drawing & Quitting the Renderer
     Reorite::cleanup();
 
