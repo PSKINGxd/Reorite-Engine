@@ -6,6 +6,10 @@
 
 Reorite focuses on providing a simple, code-oriented API for creating visual novels and 2D applications.
 
+### Want to See Font or Image Renderer? Please head to
+[Image Documentation](Image%20Example/IMAGE_DOC.md)
+[Font Documentation](Font%20Example/FONT_DOC.md)
+
 ## Contents
 
 1. Overview
@@ -415,21 +419,7 @@ The project is distributed under the MIT License.
 
 See the repository's `LICENSE` file for the complete license terms.
 
-## 13. Image Loading
-
-Reorite provides an image texture API through:
-
-```cpp
-Reorite::Image::Texture
-```
-
-It currently uses SDL2_image for PNG loading.
-
-For setup, usage examples, drawing dimensions and cleanup, see:
-
-**[Image Loading Documentation](Image%20Example/IMAGE_DOC.md)**
-
-## 14. Current Limitations
+## 13. Current Limitations
 
 Reorite is still under active development.
 
