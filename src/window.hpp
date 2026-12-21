@@ -25,6 +25,7 @@ namespace Reorite{
             if(loadConfig) ReoriteSystem::Load();
             if(saveConfig) ReoriteSystem::Save();
 
+            SDL_GetMainReady();
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
                 Reorite::msgBoxA(SDL_GetError());
                 return false;
