@@ -26,9 +26,9 @@ The project uses `nlohmann/json` in its configuration system. Check the reposito
 
 - C++17 or newer.
 - A compatible C++ compiler:
-  - GCC
-  - Clang
-  - MSVC
+  - GCC: 16.2.0
+  - Clang: Not Verified(nor Tested)
+  - MSVC: Not Verified(nor Tested)
 - SDL2 development files.
 - SDL2_image development files.
 - SDL2_ttf development files.
