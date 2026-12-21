@@ -17,6 +17,8 @@ namespace Reorite{
             int& height= Reorite::Window::height;
         public:
             void Load(const char* path){ /* Load Image from the Given Path. Should not be Loaded Twice either Memory Leak Can Happen */
+                Unload();
+
                 image = IMG_Load(path);
                 if(!image){
                     Reorite::msgBoxA(IMG_GetError(), EngWARNING);
