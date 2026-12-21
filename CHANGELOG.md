@@ -6,6 +6,7 @@
 
 ### FIXED
 - Added `Unload()` to `Load()` Function for Backup(No, It's not for Rendering :[ )
+- Added Vsync State to `Reorite::Mouse::FuncExampleKeys()` for Backup
 
 ## Version 0.1.5 - PREPARING FOR FULL STABLE RELEASE
 ### FIXED
