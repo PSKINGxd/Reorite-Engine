@@ -15,7 +15,10 @@ namespace Reorite{
                     Reorite::Color::colorG = 0;
                     Reorite::Color::colorB = 0;
                     Reorite::System::Vsync = !Reorite::System::Vsync;
-                    SDL_RenderSetVSync(renderer, Reorite::System::Vsync);
+                    if(SDL_RenderSetVSync(renderer, Reorite::System::Vsync) < 0){
+                        SDL_Log("Cannot Configure Vsync: %s", SDL_GetError());
+                    }
+
                     SDL_Log("Mouse Left Clicked");
                 }
                 if(e.button.button == SDL_BUTTON_RIGHT){
@@ -23,7 +26,9 @@ namespace Reorite{
                     Reorite::Color::colorG = 255;
                     Reorite::Color::colorB = 0;
                     Reorite::System::Vsync = !Reorite::System::Vsync;
-                    SDL_RenderSetVSync(renderer, Reorite::System::Vsync);
+                    if(!SDL_RenderSetVSync(renderer, Reorite::System::Vsync) < 0){
+                        SDL_Log("Cannot Configure Vsync: %s", SDL_GetError());
+                    }
                     SDL_Log("Mouse Right Clicked");
                 }
             }
