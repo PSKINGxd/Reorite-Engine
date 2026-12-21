@@ -1,5 +1,12 @@
 # Reorite Engine Changelog
 
+## Version 0.1.6 - PREPARING FOR FULL STABLE RELEASE
+### NEW
+- Added `CMakeLists.txt` to Compile Full Project.
+
+### FIXED
+- Added `Unload()` to `Load()` Function for Backup(No, It's not for Rendering :[ )
+
 ## Version 0.1.5 - PREPARING FOR FULL STABLE RELEASE
 ### FIXED
 - Fix `Reorite::errorCleanup()` Function so It Dosen't Clash with Global Variables like Renderer & Window :)
