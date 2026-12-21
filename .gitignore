@@ -30,3 +30,13 @@
 *.exe
 *.out
 *.app
+
+# CMake Build
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+build.ninja
+.ninja_deps
+.ninja_log
