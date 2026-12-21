@@ -3,26 +3,23 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_ttf.h>
-#include <windows.h>
 #include <string>
 
-#define ERROR MB_ICONERROR
-#define EXCLAMATION MB_ICONEXCLAMATION
-#define ICONOK MB_ICONOK
-#define WARNING MB_ICONWARNING
-#define INFO MB_ICONINFORMATION
+#define EngERROR SDL_MESSAGEBOX_ERROR
+#define EngWARNING SDL_MESSAGEBOX_WARNING
+#define EngINFO SDL_MESSAGEBOX_INFORMATION
 
-inline static LPCSTR Lname = "Reorite Backend"; // LPCSTR String Renderer Name
+inline static const char* Lname = "Reorite Backend"; // char* Renderer Name
 
 inline static SDL_Window* window = nullptr;
 inline static SDL_Renderer* renderer = nullptr;
 
 namespace Reorite{ /* Gives Useful Reorite Engine Functions */
-    static void msgBoxA(LPCSTR msg = "ERROR", UINT type = MB_ICONERROR){ /* Message Box, For Windows OS */
-        MessageBoxA(NULL, msg, Lname, type);
+    static void msgBoxA(const char* msg = "ERROR", SDL_MessageBoxFlags type = EngERROR){ /* Message Box, For Windows OS */
+        SDL_ShowSimpleMessageBox(type, Lname, msg, window);
     }
 
-    static void errorCleanup(LPCSTR msg, SDL_Window* window = nullptr, SDL_Renderer* renderer = nullptr, bool termination = true){/* Error CleanUp, If Error Found or in any condition where error can be fount run this there with the given parameters to clean memory & return*/
+    static void errorCleanup(const char* msg, SDL_Window* window = nullptr, SDL_Renderer* renderer = nullptr, bool termination = true){/* Error CleanUp, If Error Found or in any condition where error can be fount run this there with the given parameters to clean memory & return*/
         msgBoxA(msg);
         if(renderer) SDL_DestroyRenderer(renderer);
         if(window) SDL_DestroyWindow(window);
