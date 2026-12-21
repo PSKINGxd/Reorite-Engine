@@ -1,5 +1,9 @@
 # Reorite Engine Changelog
 
+## Version 0.1.4 - PREPARING FOR FULL STABLE RELEASE
+### New
+- Using SDL Message Box to Start Supporting Cross-Platform Support
+
 ## Version 0.1.3 - PREPARING FOR FULL STABLE RELEASE
 ### FIXED
 - Change the Error mark to Warning in some Areas
