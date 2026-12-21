@@ -99,6 +99,8 @@ This section records important technical decisions, development observations, an
 | 0.1.1 | Added Keyboard & Mouse Input(BETA PHASE) |
 | 0.1.2 | Made Font Rendering System |
 | 0.1.3 | Change Error Mark to Warning in some Areas |
+| 0.1.4 | Used `SDL_SimpleMessageBox()` Function to Get Rid of `windows.h` for Cross Platform Support |
+| 0.1.5 | Fix `Reorite::errorCleanup()` Function so It Dosen't Clash with Global Variables like Renderer & Window :) |
 
 ---
 
