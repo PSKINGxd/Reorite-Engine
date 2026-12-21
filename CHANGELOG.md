@@ -1,7 +1,11 @@
 # Reorite Engine Changelog
 
+## Version 0.1.5 - PREPARING FOR FULL STABLE RELEASE
+### FIXED
+- Fix `Reorite::errorCleanup()` Function so It Dosen't Clash with Global Variables like Renderer & Window :)
+
 ## Version 0.1.4 - PREPARING FOR FULL STABLE RELEASE
-### New
+### NEW
 - Using SDL Message Box to Start Supporting Cross-Platform Support
 
 ## Version 0.1.3 - PREPARING FOR FULL STABLE RELEASE
