@@ -4,6 +4,22 @@
 ## Main Programming Language
 - Currently `C++` is considered as a Main Language because this renderer is API Based
 
+## Get Started
+See this if you want to get Started with this Renderer
+### [DOCUMENTATION](docs/README.md)
+
+## CHANGELOG
+See [CHANGELOG](CHANGELOG.md) to See full Details what happend
+
+## DEPENDENCIES
+Check [Dependencies File](DEPENDENCY.md) to see what is Needed to be Installed in order to start working with this Engine
+
+## DEVELOPMENT
+See [Development](DEVELOPMENT.md) to see what is on planned, what is completed & what is going to come out
+
+## License
+Reorite Engine Comes under the MIT License see the [License file](LICENSE) to read full LICENSE
+
 ## Team
 - Solo Developer working in this Engine writing a Visual Novel Engine in C++ But with it's own Mind
 
