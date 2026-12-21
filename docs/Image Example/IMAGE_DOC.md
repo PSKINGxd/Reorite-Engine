@@ -165,7 +165,7 @@ Reorite::cleanup();
 
 The renderer must still exist when the texture is destroyed.
 
-The current implementation does not provide automatic texture cleanup through a destructor, so call `Unload()` manually.
+The current implementation does provide automatic texture cleanup through a destructor, But Still `Unload()` is a Good Habit & It's C++, You gotta do some work yourself.
 
 ## 6. Complete Example
 
