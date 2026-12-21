@@ -56,7 +56,7 @@ namespace Reorite{
 
             renderer = SDL_CreateRenderer(window, -1, (Reorite::System::GPU ? SDL_RENDERER_ACCELERATED : SDL_RENDERER_SOFTWARE) | (Reorite::System::Vsync ? SDL_RENDERER_PRESENTVSYNC : 0));
             if(!renderer){
-                Reorite::errorCleanup("Renderer Failed", window);
+                Reorite::errorCleanup("Renderer Failed");
                 return false;
             }
 
