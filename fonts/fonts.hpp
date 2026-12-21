@@ -18,13 +18,13 @@ namespace ReoriteText{
 
             font = TTF_OpenFont(FontFilePath, size);
             if(!font){
-                Reorite::msgBoxA(TTF_GetError(), WARNING);
+                Reorite::msgBoxA(TTF_GetError(), EngWARNING);
                 return false;
             }
 
             surface = TTF_RenderText_Blended(font, text, color);
             if(!surface){
-                Reorite::msgBoxA(SDL_GetError(), WARNING);
+                Reorite::msgBoxA(SDL_GetError(), EngWARNING);
                 return false;
             }
 

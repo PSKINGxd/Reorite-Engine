@@ -15,7 +15,7 @@ namespace ReoriteSystem{
         std::filesystem::create_directories(path, mkdir);
         if(mkdir){
             er = mkdir.message();
-            Reorite::msgBoxA(er.c_str(), WARNING);
+            Reorite::msgBoxA(er.c_str(), EngWARNING);
             return false;
         }
         return true;
