@@ -19,13 +19,13 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         SDL_ShowSimpleMessageBox(type, Lname, msg, window);
     }
 
-    static void errorCleanup(const char* msg, SDL_Window* window = nullptr, SDL_Renderer* renderer = nullptr, bool termination = true){/* Error CleanUp, If Error Found or in any condition where error can be fount run this there with the given parameters to clean memory & return*/
+    static void errorCleanup(const char* msg, SDL_Window* win = nullptr, SDL_Renderer* ren = nullptr, bool termination = true){/* Error CleanUp, If Error Found or in any condition where error can be fount run this there with the given parameters to clean memory & return*/
         msgBoxA(msg);
-        if(renderer) SDL_DestroyRenderer(renderer);
-        if(window) SDL_DestroyWindow(window);
+        if(ren) SDL_DestroyRenderer(ren);
+        if(win) SDL_DestroyWindow(win);
 
-        renderer = nullptr;
-        window = nullptr;
+        ren = nullptr;
+        win = nullptr;
         if(termination){ 
             TTF_Quit();
             IMG_Quit();
