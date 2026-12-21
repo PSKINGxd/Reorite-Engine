@@ -1,14 +1,15 @@
 # Reorite Engine Documentation
 
-**Reorite Engine** is an open-source, code-first Visual Novel Engine project inspired by Ren'Py, built using C++ and SDL2.
+**Reorite Engine** is an open-source, code-first Visual Novel Engine project inspired by Ren'Py. It is written in C++ and built on SDL2.
 
-> **Development Status:** Under Development  
+> **Development status:** Under development  
+> **Project focus:** A simple, code-oriented API for visual novels and 2D applications.
 
-Reorite focuses on providing a simple, code-oriented API for creating visual novels and 2D applications.
+For the image and font APIs, see:
+- [Image Documentation](Image%20Example/IMAGE_DOC.md)
+- [Font Documentation](Font%20Example/FONT_DOC.md)
 
-### Want to See Font or Image Renderer? Please head to
-[Image Documentation](Image%20Example/IMAGE_DOC.md)
-[Font Documentation](Font%20Example/FONT_DOC.md)
+---
 
 ## Contents
 
@@ -24,80 +25,88 @@ Reorite focuses on providing a simple, code-oriented API for creating visual nov
 10. Configuration Save & Load
 11. Application Loop
 12. About and License
-13. Image Loading
-14. Current Limitations
+13. Current Limitations
+14. Platform Status
 
 ---
 
 ## 1. Overview
 
-Reorite is a C++-based Visual Novel Engine project that uses SDL2 for window management and rendering.
+Reorite is a C++ Visual Novel Engine project that uses SDL2 for window management, input and rendering.
 
-The engine provides a simplified API through a single header:
+The engine exposes its API through the main header:
 
 ```cpp
 #include "Reorite.h"
 ```
 
-All engine APIs are available inside the `Reorite` namespace.
+The public API is provided through the `Reorite` namespace.
 
-### Main Features
+### Current features
 
-- SDL2-based rendering.
+- SDL2-based window and renderer initialization.
 - Configurable window dimensions and title.
-- GPU-accelerated or software rendering selection.
+- Accelerated or software renderer selection.
 - VSync configuration.
 - Basic 2D drawing primitives.
 - JSON-based configuration saving and loading.
-- PNG image loading through SDL2_image.
+- Image loading through SDL2_image.
+- Text rendering through SDL2_ttf.
+- Keyboard and mouse input support.
+
+Some systems are still evolving. Check the source and the separate image/font documentation for the current API details.
 
 ## 2. Requirements
 
-- C++17 compatible compiler.
+- C++17-compatible compiler.
 - SDL2 development library.
 - SDL2_image development library.
-- Windows operating system (the current helper implementation uses Windows API).
-- MSYS2 UCRT64 is recommended for the current development setup.
+- SDL2_ttf development library.
+- `nlohmann/json` (included/used by the project).
 
-Reorite also bundles `nlohmann/json` for JSON configuration handling.
+The current development environment is Windows with MSYS2 UCRT64. The source has been moved away from the previously used Windows MessageBox API and now uses SDL's message-box API. However, Linux and macOS builds have not yet been verified, so cross-platform support should be considered work in progress.
 
-### Compilation
+### Compilation example: MSYS2 UCRT64
 
-Example using MSYS2 UCRT64:
+The following is an example command for a project that uses the engine's image and font features:
 
 ```bash
-g++ main.cpp -o Reorite.exe -std=c++17 -mconsole -I . -lmingw32 -lSDL2_image -lSDL2
+g++ main.cpp -o Reorite.exe -std=c++17 -mconsole -I . -lmingw32 -lSDL2_image -lSDL2_ttf -lSDL2
 ```
 
-Make sure SDL2 and SDL2_image are installed and their library paths are configured correctly.
+Make sure the required SDL2 development packages are installed and that the compiler can find their headers and libraries. Link only the SDL libraries required by the features used in your program.
+
+> This is a manual MSYS2 example, not a universal build command for every operating system or compiler.
 
 ## 3. Project Structure
 
+The repository is organized into separate folders for core code and feature modules. The exact contents may change as development continues.
+
 ```text
-ReoriteEngine/
-│
+Reorite-Engine/
 ├── Reorite.h
-├── main.cpp
-│
 ├── src/
 │   ├── helper.hpp
 │   └── window.hpp
-│
 ├── lib/
 │   ├── drawing.hpp
 │   ├── initializer.hpp
-│   ├── saveload.hpp
-│   ├── loadimage.hpp
-│   └── json.hpp
-│
+│   └── saveload.hpp
+├── image/
+│   └── loadimage.hpp
+├── fonts/
+│   └── fonts.hpp
+├── input/
+│   ├── keyboard.hpp
+│   └── mouse.hpp
 ├── docs/
-│   ├── README.md
-│   ├── IMAGE_LOADING.md
-│   └── reorite-engine-logo.png
-│
-├── CHANGELOG.md
-└── LICENSE
+├── README.md
+├── DEVELOPMENT.md
+├── DEPENDENCY.md
+└── CHANGELOG.md
 ```
+
+This is a simplified overview; consult the repository for the authoritative current file list.
 
 ## 4. Getting Started
 
@@ -107,7 +116,7 @@ Include the main header:
 #include "Reorite.h"
 ```
 
-A basic Reorite application:
+A basic application structure:
 
 ```cpp
 #include "Reorite.h"
@@ -142,7 +151,7 @@ int main(){
 
 ## 5. Initialization
 
-Initialize Reorite using:
+Initialize the engine using:
 
 ```cpp
 Reorite::Start::Init();
@@ -150,21 +159,21 @@ Reorite::Start::Init();
 
 The function returns a `bool`:
 
-- `true`: Initialization succeeded.
-- `false`: Initialization failed.
+- `true`: initialization succeeded.
+- `false`: initialization failed.
 
-Always check the result before starting the application loop.
+Check the return value before entering the application loop.
 
-### Initialization Parameters
+### Initialization parameters
 
 ```cpp
 Reorite::Start::Init(saveConfig, loadConfig);
 ```
 
 | Parameter | Type | Default | Description |
-|---|---|---|---|
-| `saveConfig` | `bool` | `true` | Saves current configuration to a JSON file. |
-| `loadConfig` | `bool` | `false` | Loads configuration from an existing JSON file. |
+|---|---|---:|---|
+| `saveConfig` | `bool` | `true` | Requests saving the current configuration. |
+| `loadConfig` | `bool` | `false` | Requests loading an existing configuration. |
 
 Example:
 
@@ -172,11 +181,11 @@ Example:
 Reorite::Start::Init(true, false);
 ```
 
-**Important:** In the current implementation, configuration loading happens after SDL creates the window and renderer. Therefore, values loaded from the JSON file do not automatically reconfigure the already-created window or renderer.
+**Initialization order:** In the current implementation, the configuration load is performed before SDL initialization and before the window and renderer are created. This means loaded settings can be applied to the values used during creation. If you enable configuration loading, set your desired defaults before calling `Init()`; the loaded configuration may replace them.
 
 ## 6. Window Configuration
 
-Configure the window before calling `Start::Init()`.
+Set the window configuration before calling `Start::Init()`.
 
 | Variable | Type | Default |
 |---|---|---|
@@ -192,15 +201,15 @@ Reorite::Window::width = 1280;
 Reorite::Window::height = 720;
 ```
 
-These values are used when creating the SDL2 window.
+These values are used when the SDL2 window is created. Changing the variables after initialization does not automatically recreate or resize the existing window.
 
 ## 7. System Configuration
 
-Reorite provides two renderer settings:
+Reorite provides renderer settings:
 
 | Variable | Type | Default | Description |
-|---|---|---|---|
-| `Reorite::System::GPU` | `bool` | `false` | Selects accelerated or software rendering. |
+|---|---|---:|---|
+| `Reorite::System::GPU` | `bool` | `false` | Requests accelerated rendering when enabled; otherwise requests software rendering. |
 | `Reorite::System::Vsync` | `bool` | `true` | Requests synchronized frame presentation. |
 
 Example:
@@ -210,15 +219,13 @@ Reorite::System::GPU = true;
 Reorite::System::Vsync = true;
 ```
 
-When GPU is enabled, Reorite requests SDL's accelerated renderer. Otherwise, it requests the software renderer.
-
-Actual hardware support depends on the system and SDL2 backend.
+Actual renderer and VSync behavior depends on the SDL version, platform backend and available hardware. Enabling GPU rendering does not guarantee that every system will provide the same rendering behavior.
 
 ## 8. Background and Drawing Colors
 
-Reorite provides two color configurations.
+Reorite provides background and drawing color settings.
 
-### Background Color
+### Background color
 
 `Reorite::Color` controls the background color cleared by `Reorite::Update()`.
 
@@ -238,7 +245,7 @@ Reorite::Color::colorB = 40;
 Reorite::Color::Alpha = 255;
 ```
 
-### Drawing Color
+### Drawing color
 
 `Reorite::MainRectColor` controls the shared color used by the current drawing primitives.
 
@@ -251,11 +258,11 @@ Reorite::MainRectColor::Alpha = 255;
 
 Color channels are clamped to the range 0–255 when applied.
 
-**Note:** Individual per-object drawing colors are not currently implemented.
+> Individual per-object drawing colors are not currently available in the basic drawing API.
 
 ## 9. Drawing API
 
-All drawing operations should be performed between:
+Perform drawing operations between:
 
 ```cpp
 Reorite::Update();
@@ -267,76 +274,23 @@ and:
 Reorite::Render();
 ```
 
-### Point
-
-Draws a single point.
+### Available drawing functions
 
 ```cpp
 Reorite::Draw::Point(x, y);
-```
-
-Example:
-
-```cpp
-Reorite::Draw::Point(50, 50);
-```
-
-### Line
-
-Draws a line between two coordinates.
-
-```cpp
 Reorite::Draw::Line(x1, y1, x2, y2);
-```
-
-Example:
-
-```cpp
-Reorite::Draw::Line(100, 100, 300, 200);
-```
-
-### Horizontal Line
-
-```cpp
 Reorite::Draw::HorizontalLine(x, y, width);
-```
-
-### Vertical Line
-
-```cpp
 Reorite::Draw::VerticalLine(x, y, height);
-```
-
-### Filled Rectangle
-
-```cpp
 Reorite::Draw::Rectangle(x, y, width, height);
-```
-
-### Rectangle Outline
-
-```cpp
 Reorite::Draw::RectangleBound(x, y, width, height);
-```
-
-### Circle Outline
-
-```cpp
 Reorite::Draw::Circle(x, y, radius);
-```
-
-### Filled Circle
-
-```cpp
 Reorite::Draw::FilledCircle(x, y, radius);
 ```
-
-### Drawing API Reference
 
 | Function | Description |
 |---|---|
 | `Point(x, y)` | Draws a point. |
-| `Line(x1, y1, x2, y2)` | Draws a line. |
+| `Line(x1, y1, x2, y2)` | Draws a line between two coordinates. |
 | `HorizontalLine(x, y, width)` | Draws a horizontal line. |
 | `VerticalLine(x, y, height)` | Draws a vertical line. |
 | `Rectangle(x, y, w, h)` | Draws a filled rectangle. |
@@ -344,28 +298,13 @@ Reorite::Draw::FilledCircle(x, y, radius);
 | `Circle(x, y, radius)` | Draws a circle outline. |
 | `FilledCircle(x, y, radius)` | Draws a filled circle. |
 
-**Coordinate System:** `(0, 0)` is the top-left corner. X increases towards the right, and Y increases downwards.
+**Coordinate system:** `(0, 0)` is the top-left corner. X increases to the right and Y increases downwards.
 
 ## 10. Configuration Save & Load
 
-Reorite uses `nlohmann/json` to handle configuration files.
+Reorite uses `nlohmann/json` for configuration handling.
 
-Configuration files are stored in:
-
-```text
-Reorite JSON/
-└── Renderer Configuration.json
-```
-
-The configuration contains:
-
-- Window title.
-- Window width.
-- Window height.
-- VSync setting.
-- GPU setting.
-
-The engine provides these internal functions through its configuration module:
+The configuration module provides:
 
 ```cpp
 ReoriteSystem::Save();
@@ -374,19 +313,28 @@ ReoriteSystem::Load();
 
 The `Start::Init()` parameters can request saving or loading automatically.
 
+The configuration stores engine settings such as:
+
+- Window title.
+- Window width and height.
+- VSync setting.
+- GPU renderer setting.
+
+The configuration file location and exact serialization details are implementation-specific; check `lib/saveload.hpp` if you need to inspect or modify the current format.
+
 ## 11. Application Loop
 
-Reorite provides four main application functions:
+The main application functions are:
 
 | Function | Description |
 |---|---|
-| `Start::Init()` | Initializes SDL, SDL_image, the window and renderer. |
-| `Running()` | Processes SDL events and checks whether the application should continue. |
+| `Start::Init()` | Initializes the engine and its SDL resources. |
+| `Running()` | Processes events and reports whether the application should continue. |
 | `Update()` | Applies the background color and clears the current frame. |
 | `Render()` | Presents the current frame. |
-| `cleanup()` | Releases the renderer, window and SDL resources. |
+| `cleanup()` | Releases the renderer, window and SDL-related resources. |
 
-Recommended application structure:
+Recommended structure:
 
 ```cpp
 if(!Reorite::Start::Init()){
@@ -397,13 +345,15 @@ while(Reorite::Running()){
 
     Reorite::Update();
 
-    // Drawing operations
+    // Drawing and other frame operations go here.
 
     Reorite::Render();
 }
 
 Reorite::cleanup();
 ```
+
+Release resources that depend on the renderer, such as textures, before calling `Reorite::cleanup()`.
 
 ## 12. About and License
 
@@ -415,21 +365,30 @@ Reorite::About::License();
 Reorite::About::LibrariesUsed();
 ```
 
-The project is distributed under the MIT License.
-
-See the repository's `LICENSE` file for the complete license terms.
+The project is distributed under the MIT License. See the repository's `LICENSE` file for the complete license terms.
 
 ## 13. Current Limitations
 
-Reorite is still under active development.
+Reorite is under active development. Current limitations include:
 
-- Current helper code uses Windows API.
-- PNG image support is currently initialized through SDL2_image.
-- Drawing primitives share one global drawing color.
-- Individual per-object colors are not implemented.
-- Changing window settings after initialization does not automatically recreate the window.
-- Configuration loading currently happens after window and renderer creation.
-- Visual Novel-specific systems are still under development.
+- Cross-platform builds have not yet been verified on Linux and macOS.
+- Drawing primitives currently share a global drawing color.
+- Individual per-object drawing colors are not implemented in the basic drawing API.
+- Changing window configuration variables after initialization does not automatically recreate the window.
+- Renderer and VSync behavior can vary by SDL version and platform backend.
+- Visual Novel-specific systems and APIs are still being developed.
+
+For the latest implementation status, see [DEVELOPMENT.md](../DEVELOPMENT.md).
+
+## 14. Platform Status
+
+| Platform | Status |
+|---|---|
+| Windows | Current development environment |
+| Linux | Not yet verified |
+| macOS | Not yet verified |
+
+The use of SDL APIs instead of a Windows-only message-box API is a portability improvement. It does not, by itself, establish complete platform support. Platform support should be updated only after the project has been built and tested on the relevant operating system.
 
 ---
 
