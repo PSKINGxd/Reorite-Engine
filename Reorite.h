@@ -1,3 +1,13 @@
+/*
+ *  _____   _____
+ * |  __ \ / ____|
+ * | |__) | (___
+ * |  ___/ \___ \
+ * |_|     |_____/
+ *    PЯIYANSHU
+ *    Copyright
+ */
+
 #pragma once
 
 #ifndef SDL_MAIN_HANDLED
