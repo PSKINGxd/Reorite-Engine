@@ -25,6 +25,10 @@
 
 // font Files
 #include "fonts/fonts.hpp"
+#include "fonts/dialogue.hpp"
+
+// Visual Novel Features File
+#include "VN/Character.hpp"
 
 namespace Reorite{
     class About{
