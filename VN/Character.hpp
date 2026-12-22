@@ -29,16 +29,20 @@ namespace ReoriteVN{
 
             characterSay.Color = CharacterNameColor;
             if(!characterName.Load(FontFile, FontSize*2)) return false;
+            characterName.SetText(name);
 
             return true;
         }
 
-        void Say(const char* text){
-            if(!text||!name) return;
-
-            characterName.SetText(name);
+        bool SetDialogue(const char* text){
+            if(!text||!name) return false;
             characterSay.SetText(text);
-            
+            return true;
+        }
+
+        void Say(){
+            if(!name) return;
+
             characterName.Draw(40, 465);
             characterSay.Draw(50, 500);
         }
