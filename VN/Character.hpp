@@ -28,7 +28,7 @@ namespace ReoriteVN{
             if(!characterSay.Load(file, size)) return false;
 
             characterSay.Color = CharacterNameColor;
-            if(!characterName.Load(FontFile, 12)) return false;
+            if(!characterName.Load(FontFile, FontSize*2)) return false;
 
             return true;
         }
@@ -38,10 +38,9 @@ namespace ReoriteVN{
 
             characterName.SetText(name);
             characterSay.SetText(text);
-
             
-            characterName.Draw(40, 275);
-            characterSay.Draw(40, 300);
+            characterName.Draw(40, 465);
+            characterSay.Draw(50, 500);
         }
 
         void Unload(){

@@ -45,10 +45,10 @@ int main(){
         Reorite::Draw::FilledCircle(600, 200, 50);
 
         // image.Draw(100, 100); // x, y location
-        image.Draw(500, 100, 800, 800); // x, y, w, h dimentions
+        //image.Draw(500, 100, 800, 800); // x, y, w, h dimentions
 
         //Font Renderer
-        text.Draw(60, 2);
+        //text.Draw(60, 2);
 
         //Character System
         A.Say("Hi");
