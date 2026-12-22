@@ -25,6 +25,8 @@ namespace ReoriteText{
             return true;
         }
         void SetText(const char* text){
+            if(!text||!font) return;
+
             surface = TTF_RenderText_Blended(font, text, Color);
             if(!surface){
                 Reorite::msgBoxA(TTF_GetError());
@@ -40,7 +42,11 @@ namespace ReoriteText{
         }
 
         void Draw(int x, int y){
-            SDL_Rect destination = {x, y, 800, 600};
+            int W, H;
+
+            SDL_QueryTexture(tex, nullptr, nullptr, &W, &H);
+
+            SDL_Rect destination = {x, y, W, H};
 
             SDL_RenderCopy(renderer, tex, nullptr, &destination);
         }
@@ -50,6 +56,10 @@ namespace ReoriteText{
                 TTF_CloseFont(font);
                 font = nullptr;
             };
+            if(surface){
+                SDL_FreeSurface(surface);
+                surface = nullptr;
+            }
             if(tex){
                 SDL_DestroyTexture(tex);
                 tex = nullptr;
