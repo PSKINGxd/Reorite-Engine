@@ -1,0 +1,59 @@
+#pragma once
+
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
+
+#include "src/helper.hpp"
+
+namespace ReoriteText{
+    class Dialogue{
+    private:
+        SDL_Surface* surface = nullptr;
+        SDL_Texture* tex = nullptr;
+        TTF_Font* font = nullptr;
+        public:
+        SDL_Color Color = {255, 255, 255, 255};
+        bool Load(const char* file, int size){
+            Unload();
+
+            font = TTF_OpenFont(file, size);
+            if(!font){
+                Reorite::msgBoxA(TTF_GetError());
+                return false;
+            }
+
+            return true;
+        }
+        void SetText(const char* text){
+            surface = TTF_RenderText_Blended(font, text, Color);
+            if(!surface){
+                Reorite::msgBoxA(TTF_GetError());
+                return;
+            }
+
+            tex = SDL_CreateTextureFromSurface(renderer, surface);
+            SDL_FreeSurface(surface);
+            if(!tex){
+                Reorite::msgBoxA(SDL_GetError());
+                return;
+            }
+        }
+
+        void Draw(int x, int y){
+            SDL_Rect destination = {x, y, 800, 600};
+
+            SDL_RenderCopy(renderer, tex, nullptr, &destination);
+        }
+
+        void Unload(){
+            if(font){
+                TTF_CloseFont(font);
+                font = nullptr;
+            };
+            if(tex){
+                SDL_DestroyTexture(tex);
+                tex = nullptr;
+            }
+        }
+    };
+}
