@@ -43,8 +43,14 @@ namespace ReoriteVN{
         void Say(){
             if(!name) return;
 
-            characterName.Draw(40, 465);
-            characterSay.Draw(50, 500);
+            int SW, SH;
+
+            SDL_GetRendererOutputSize(renderer, &SW, &SH);
+
+            int DY = SH - 100;
+
+            characterName.Draw(40, DY - 35);
+            characterSay.Draw(50, DY);
         }
 
         void Unload(){
