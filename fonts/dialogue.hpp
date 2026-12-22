@@ -13,7 +13,7 @@ namespace ReoriteText{
         TTF_Font* font = nullptr;
         public:
         SDL_Color Color = {255, 255, 255, 255};
-        bool Load(const char* file, int size){
+        bool Load(const char* file, int size){ /* Load Font from Given File & Size of the Font(INT)*/
             Unload();
 
             font = TTF_OpenFont(file, size);
@@ -24,7 +24,7 @@ namespace ReoriteText{
 
             return true;
         }
-        void SetText(const char* text){
+        void SetText(const char* text){ /* Set the Text of the Font */
             if(!text||!font) return;
 
             surface = TTF_RenderText_Blended(font, text, Color);
@@ -41,7 +41,7 @@ namespace ReoriteText{
             }
         }
 
-        void Draw(int x, int y){
+        void Draw(int x, int y){ /* Draw the Font on the Screen */
             int W, H;
 
             SDL_QueryTexture(tex, nullptr, nullptr, &W, &H);
@@ -51,7 +51,7 @@ namespace ReoriteText{
             SDL_RenderCopy(renderer, tex, nullptr, &destination);
         }
 
-        void Unload(){
+        void Unload(){ /* Unload Text & Clear All the Used Resources */
             if(font){
                 TTF_CloseFont(font);
                 font = nullptr;
@@ -64,6 +64,10 @@ namespace ReoriteText{
                 SDL_DestroyTexture(tex);
                 tex = nullptr;
             }
+        }
+
+        ~Dialogue(){
+            Unload();
         }
     };
 }
