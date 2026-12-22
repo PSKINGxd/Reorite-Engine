@@ -1,5 +1,11 @@
 # Reorite Engine Changelog
 
+## Version 0.1.8 - PREPARING FOR FULL STABLE RELEASE
+### NEW
+- Made Character Class & Small Dialogue System with That
+### FIXED
+- Now `Reorite::Dialogue` can be used for Anyone, It's Font Renderer but with Better Handling just
+
 ## Version 0.1.7 - Visual Novel Features Update
 ### NEW
 - Added 'Dialogue' System(BETA SYSTEM, Don't use Until a Documentation Made or Changelog Provide, or Memory Leak Can Happen😔)
