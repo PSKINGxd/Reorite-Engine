@@ -26,6 +26,10 @@ namespace ReoriteText{
         }
         void SetText(const char* text){ /* Set the Text of the Font */
             if(!text||!font) return;
+            if(tex){
+                SDL_DestroyTexture(tex);
+                tex = nullptr;
+            }
 
             surface = TTF_RenderText_Blended(font, text, Color);
             if(!surface){
@@ -43,6 +47,8 @@ namespace ReoriteText{
         }
 
         void Draw(int x, int y){ /* Draw the Font on the Screen */
+            if(!tex) return;
+
             int W, H;
 
             SDL_QueryTexture(tex, nullptr, nullptr, &W, &H);
