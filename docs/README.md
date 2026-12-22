@@ -1,4 +1,4 @@
-# Reorite Engine Documentation
+# Reorite Engine Documentation <img src="reorite-mark.svg" width="2%" alt="Reorite Engine Mark">
 
 **Reorite Engine** is an open-source, code-first Visual Novel Engine project inspired by Ren'Py. It is written in C++ and built on SDL2.
 
