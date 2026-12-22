@@ -20,7 +20,7 @@ namespace ReoriteVN{
         SDL_Color CharacterNameColor = {255, 255, 255, 255};
 
         bool Define(const char* CharacterName, const char* FontFile = FontFilePath, int FontSize = 12){
-            if(!CharacterName||!FontFile||!FontFile < 0) return false;
+            if(!CharacterName||!FontFile||FontFile < 0) return false;
 
             name = CharacterName;
             file = FontFile;
