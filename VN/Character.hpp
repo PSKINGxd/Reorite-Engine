@@ -10,30 +10,42 @@
 namespace ReoriteVN{
     class Character{
     private:
-        ReoriteText::Dialogue character;
+        ReoriteText::Dialogue characterName;
         ReoriteText::Dialogue characterSay;
-        const char*& name;
-        int& size;
-        const char*& file;
+        const char* name = nullptr;
+        int size = 12;
+        const char* file = nullptr;
     public:
-        inline static const char* FontFilePath;
+        inline static const char* FontFilePath = nullptr;
         SDL_Color CharacterNameColor = {255, 255, 255, 255};
 
-        void Define(const char* CharacterName, const char* FontFile = FontFilePath, int FontSize = 12){
+        bool Define(const char* CharacterName, const char* FontFile = FontFilePath, int FontSize = 12){
+            if(!CharacterName||!FontFile||!FontFile < 0) return false;
+
             name = CharacterName;
             file = FontFile;
             size = FontSize;
-            characterSay.Load(file, size);
+            if(!characterSay.Load(file, size)) return false;
+
             characterSay.Color = CharacterNameColor;
+            if(!characterName.Load(FontFile, 12)) return false;
+
+            return true;
         }
 
         void Say(const char* text){
-            character.SetText(name);
-            character.Draw(40, 300);
+            if(!text||!name) return;
+
+            characterName.SetText(name);
+            characterSay.SetText(text);
+
+            
+            characterName.Draw(40, 275);
+            characterSay.Draw(40, 300);
         }
 
         void Unload(){
-            character.Unload();
+            characterName.Unload();
             characterSay.Unload();
         }
 
