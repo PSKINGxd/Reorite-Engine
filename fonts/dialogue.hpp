@@ -35,6 +35,7 @@ namespace ReoriteText{
 
             tex = SDL_CreateTextureFromSurface(renderer, surface);
             SDL_FreeSurface(surface);
+            surface = nullptr;
             if(!tex){
                 Reorite::msgBoxA(SDL_GetError());
                 return;
