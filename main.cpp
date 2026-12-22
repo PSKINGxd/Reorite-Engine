@@ -18,6 +18,10 @@ int main(){
     text.color = {255, 255, 255};
     text.Load("docs/Roboto-Regular.ttf", 24, "HELLO from REORITE FONT RENDERER");
 
+    ReoriteVN::Character A;
+    A.FontFilePath = "docs/Roboto-Regular.ttf";
+    A.Define("PS");
+
     Reorite::MainRectColor::colorR = 255;   //}
     Reorite::MainRectColor::colorG = 100;   //} Rectangle Main Color
     Reorite::MainRectColor::colorB = 50;    //}
@@ -46,9 +50,13 @@ int main(){
         //Font Renderer
         text.Draw(60, 2);
 
+        //Character System
+        A.Say("Hi");
+
         Reorite::Render();
     }
 
+    A.Unload(); // Unload Character(Even tough it Have Destructor But it's a Good Habit ;) )
     text.Cleanup(); // Aleays Cleanup after Drawing to Release Used Resources
     image.Unload(); // Always Unload after Drawing & Quitting the Renderer
     Reorite::cleanup();
