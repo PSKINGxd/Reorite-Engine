@@ -1,6 +1,8 @@
 # Reorite Engine
 - An Open Source MIT Licensed Code First Visual Novel Engine
 
+<img src="docs/reorite-mark.svg" width="15%" alt="Reorite Engine Mark">
+
 ## Main Programming Language
 - Currently `C++` is considered as a Main Language because this renderer is API Based
 
