@@ -1,5 +1,9 @@
 # Reorite Engine Changelog
 
+## Version 0.1.7 - Visual Novel Features Update
+### NEW
+- Added 'Dialogue' System(BETA SYSTEM, Don't use Until a Documentation Made or Changelog Provide, or Memory Leak Can Happen😔)
+
 ## Version 0.1.6 - PREPARING FOR FULL STABLE RELEASE
 ### NEW
 - Added `CMakeLists.txt` to Compile Full Project.
