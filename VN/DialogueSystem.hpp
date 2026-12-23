@@ -22,7 +22,7 @@ Vibe Coded Notice
 namespace ReoriteVN {
 
     // Character Information
-    class Character {
+    class CharacterInfo {
     private:
         std::string name;
         std::string fontFile;
@@ -82,7 +82,7 @@ namespace ReoriteVN {
 
     public:
 
-        bool Set(Character& character, const char* message) {
+        bool Set(CharacterInfo& character, const char* message) {
             if (!message)
                 return false;
 
