@@ -21,7 +21,7 @@ protected:
         std::error_code mkDir;
         std::error_code delDir;
         std::filesystem::path temp = "ReoriteStartupInitializerSetupAllThingAllTimeTemporaryFileNameDontMatterAtAllDontMindIt";
-        LOG << "Initializer Variables Configured!";
+        LOG << "Initializer Variables Configured!\n";
         
         std::filesystem::create_directories(temp, mkDir);
         if(mkDir){
@@ -32,11 +32,11 @@ protected:
             Reorite::msgBoxA(Er.c_str());
             return false;
         }
-        LOG << "Created Directories Part: Successful!";
+        LOG << "Created Directories Part: Successful!\n";
 
         std::ofstream tempfile(temp / "ReoriteTEMP.txt");
         if(!tempfile){
-            LOG << "Initializer Cannot Create Any Files";
+            LOG << "Initializer Cannot Create Any Files\n";
             LOG.close();
 
             ReoriteLog::error("Cannot Create Any Files");
@@ -55,7 +55,7 @@ protected:
             Reorite::msgBoxA(Er.c_str());
             return false;
         }
-        LOG << "Delete Temp File Part: Successful";
+        LOG << "Delete Temp File Part: Successful\n";
         LOG.close();
 
         return true;
