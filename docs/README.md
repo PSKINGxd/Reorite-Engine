@@ -307,8 +307,8 @@ Reorite uses `nlohmann/json` for configuration handling.
 The configuration module provides:
 
 ```cpp
-ReoriteSystem::Save();
-ReoriteSystem::Load();
+ReoriteSaveLoad::Save();
+ReoriteSaveLoad::Load();
 ```
 
 The `Start::Init()` parameters can request saving or loading automatically.
