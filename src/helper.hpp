@@ -78,8 +78,7 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         inline static int width = 800;
         inline static int height = 600;
     };
-    class System{ /* System Level Configuration */
-    public:
+    namespace System{ /* System Level Configuration */
         inline static bool Vsync = true;
         inline static bool GPU = false;
     };
