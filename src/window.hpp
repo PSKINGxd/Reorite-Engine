@@ -85,9 +85,9 @@ namespace Reorite{
                 return false;
             }
 
-            ReoriteLog::info(hisen, "Using Name: " + Reorite::Window::name,     true, false);
-            ReoriteLog::info(hisen, "Using Width: " + Reorite::Window::width,   false, false);
-            ReoriteLog::info(hisen, "Using Height: " + Reorite::Window::height, false, true);
+            ReoriteLog::info(hisen, "Using Name: " + Reorite::Window::name, true, false);
+            ReoriteLog::info(hisen, "Using Width: " + std::to_string(Reorite::Window::width), false, false);
+            ReoriteLog::info(hisen, "Using Height: " + std::to_string(Reorite::Window::height), false, true);
 
             ReoriteLog::ok(hisen, "Window Creation: Successful");
 
@@ -101,8 +101,8 @@ namespace Reorite{
                 return false;
             }
 
-            ReoriteLog::info(hisen, "Using Vsync?: " + Reorite::System::Vsync, true, false);
-            ReoriteLog::info(hisen, "Using GPU?: " + Reorite::System::GPU, false, true);
+            ReoriteLog::info(hisen, "Using Vsync?: " + std::string(Reorite::System::Vsync ? "True" : "False"), true, false);
+            ReoriteLog::info(hisen, "Using GPU?: " + std::string(Reorite::System::GPU ? "True" : "False"), false, true);
 
             ReoriteLog::ok("Renderer Passed");
 
