@@ -8,7 +8,7 @@
 
 using json = nlohmann::ordered_json;
 
-namespace ReoriteSystem{
+namespace ReoriteSaveLoad{
     static bool CreateDir(std::filesystem::path path = "Reorite"){
         std::error_code mkdir;
         std::string er;
@@ -49,7 +49,7 @@ namespace ReoriteSystem{
 
         if(!loadfile.is_open()){
             std::cout << "No Save File Found Creating One" << std::endl;
-            ReoriteSystem::Save();
+            ReoriteSaveLoad::Save();
             return;
         }
 

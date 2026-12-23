@@ -26,8 +26,8 @@ namespace Reorite{
 
             ReoriteLog::start(hisen, "Internal Initialization Step Passed");
             
-            if(loadConfig) ReoriteSystem::Load();
-            if(saveConfig) ReoriteSystem::Save();
+            if(loadConfig) ReoriteSaveLoad::Load();
+            if(saveConfig) ReoriteSaveLoad::Save();
 
             SDL_SetMainReady();
             ReoriteLog::start(hisen, "Starting SDL Init");
