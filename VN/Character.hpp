@@ -32,7 +32,7 @@ namespace ReoriteVN{
             size = FontSize;
             if(!characterSay.Load(file, size)) return false;
 
-            characterSay.Color = CharacterNameColor;
+            characterName.Color = CharacterNameColor;
             if(!characterName.Load(FontFile, FontSize*2)) return false;
             characterName.SetText(name);
 
