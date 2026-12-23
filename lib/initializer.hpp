@@ -6,6 +6,7 @@
 #include <string>
 
 #include "src/helper.hpp"
+#include "src/LOG.hpp"
 
 class ReoriteInit{
 protected:
@@ -25,6 +26,7 @@ protected:
 
         std::ofstream tempfile(temp / "ReoriteTEMP.txt");
         if(!tempfile){
+            ReoriteLog::error("Cannot Create Any Files");
             Reorite::msgBoxA("Cannot Create any Files");
             return false;
         }
@@ -33,6 +35,7 @@ protected:
         std::filesystem::remove_all(temp, delDir);
         if(delDir){
             Er = delDir.message();
+            
             Reorite::msgBoxA(Er.c_str());
             return false;
         }
