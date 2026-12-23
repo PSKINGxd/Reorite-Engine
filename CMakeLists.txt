@@ -1,3 +1,12 @@
+#[[
+This File Can be Modified Every ALPHA BUILD
+Release > 0.0.0 < Beta
+            ^
+          ALPHA
+
+Right Now This Code was edited on 
+]]
+
 cmake_minimum_required(VERSION 3.20)
 
 project(ReoriteEngine VERSION 1.0 LANGUAGES CXX)
