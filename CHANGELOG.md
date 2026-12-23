@@ -1,5 +1,9 @@
 # Reorite Engine Changelog
 
+## Version 0.1.9 - ERROR FOUNDER
+### NEW
+- Added LOG Files to better Understand where the Program Crashed
+
 ## Version 0.1.8 - PREPARING FOR FULL STABLE RELEASE
 ### NEW
 - Made Character Class & Small Dialogue System with That
