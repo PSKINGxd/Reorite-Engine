@@ -35,5 +35,15 @@ namespace Reorite{
                 }
             }
         }
+
+        static void SpacePressed(){
+            if(e.type == SDL_KEYDOWN){
+                switch (e.key.keysym.sym){
+                case SDLK_SPACE:
+                    
+                    break;
+                }
+            }
+        }
     };
 }
