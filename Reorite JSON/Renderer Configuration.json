@@ -1,9 +1,0 @@
-{
-    "Screen": {
-        "Title": "Reorite Engine",
-        "Width": 800,
-        "Height": 600,
-        "Vsync": true,
-        "GPU": true
-    }
-}
