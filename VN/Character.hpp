@@ -35,20 +35,16 @@ namespace ReoriteVN{
             return true;
         }
 
-        bool SetDialogue(const char* text){ /* Set Dialogue for Character (Should be Defined then loaded) */
-            if(!text||!name) return false;
-            characterSay.SetText(text);
-            return true;
-        }
-
-        void Say(){ /* Say(In the Rendering Loop) */
-            if(!name) return;
+        void Say(const char* text){ /* Say(In the Rendering Loop) */
+            if(!name||!text) return;
 
             int SW, SH;
 
             SDL_GetRendererOutputSize(renderer, &SW, &SH);
 
             int DY = SH - 100;
+
+            characterSay.SetText(text);
 
             characterName.Draw(40, DY - 35);
             characterSay.Draw(50, DY);
