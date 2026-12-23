@@ -19,6 +19,10 @@ namespace ReoriteVN{
         inline static const char* FontFilePath = nullptr;
         SDL_Color CharacterNameColor = {255, 255, 255, 255};
 
+        int GetFontSize(){
+            return size;
+        }
+
         bool Define(const char* CharacterName, const char* FontFile = FontFilePath, int FontSize = 12){ /* Define Character, Name, FontFile & Fone Size */
             if(!CharacterName||!FontFile||FontSize <= 0) return false;
             if(FontSize > 16) FontSize = 16;
