@@ -22,7 +22,7 @@ Vibe Coded Notice
 namespace ReoriteVN {
 
     // Character Information
-    class CharacterInfo {
+    class CharacterInfo { /* Don't Use Right Now */
     private:
         std::string name;
         std::string fontFile;
@@ -57,7 +57,7 @@ namespace ReoriteVN {
 
 
     // Dialogue System
-    class DialogueSystem {
+    class DialogueSystem { /* Don't Use Right Now(DEV BUILD)*/
     private:
         TTF_Font* font = nullptr;
         SDL_Surface* surface = nullptr;
