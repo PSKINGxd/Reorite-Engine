@@ -22,7 +22,7 @@ namespace ReoriteSystem{
     }
     static void Save(){
         json save;
-        std::filesystem::path savepath = "Reorite JSON";
+        std::filesystem::path savepath = "Reorite";
         CreateDir(savepath);
 
         std::ofstream savefile(savepath / "Renderer Configuration.json");
@@ -43,7 +43,7 @@ namespace ReoriteSystem{
 
     static void Load(){
         json load;
-        std::filesystem::path loadpath = "Reorite JSON/Renderer Configuration.json";
+        std::filesystem::path loadpath = "Reorite/Renderer Configuration.json";
 
         std::ifstream loadfile(loadpath);
 
