@@ -16,21 +16,6 @@ inline static const char* Lname = "Reorite Backend"; // char* Renderer Name
 inline static SDL_Window* window = nullptr;
 inline static SDL_Renderer* renderer = nullptr;
 
-namespace Reorite::System{
-    static bool CreateDirectories(std::string PATH){
-        std::error_code ec;
-        std::filesystem::create_directories(PATH, ec);
-        if(ec){
-            std::string ER = ec.message();
-            ReoriteLog::error(ec.message());
-            Reorite::msgBoxA(ER.c_str(), EngWARNING);
-            return false;
-        }
-
-        return true;
-    }
-}
-
 namespace Reorite{ /* Gives Useful Reorite Engine Functions */
     static void msgBoxA(const char* msg = "ERROR", SDL_MessageBoxFlags type = EngERROR){ /* Message Box */
         SDL_ShowSimpleMessageBox(type, Lname, msg, window);
@@ -82,4 +67,19 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         inline static bool Vsync = true;
         inline static bool GPU = false;
     };
+}
+
+namespace Reorite::System{
+    static bool CreateDirectories(std::string PATH){
+        std::error_code ec;
+        std::filesystem::create_directories(PATH, ec);
+        if(ec){
+            std::string ER = ec.message();
+            ReoriteLog::error(ec.message());
+            Reorite::msgBoxA(ER.c_str(), EngWARNING);
+            return false;
+        }
+
+        return true;
+    }
 }
