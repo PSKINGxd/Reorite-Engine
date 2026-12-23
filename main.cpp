@@ -21,7 +21,6 @@ int main(){
     ReoriteVN::Character A;
     A.FontFilePath = "docs/Roboto-Regular.ttf";
     A.Define("PS");
-    A.SetDialogue("Hi");
 
     Reorite::MainRectColor::colorR = 255;   //}
     Reorite::MainRectColor::colorG = 100;   //} Rectangle Main Color
@@ -52,7 +51,7 @@ int main(){
         //text.Draw(60, 2);
 
         //Character System
-        A.Say();
+        A.Say("Hi");
 
         Reorite::Render();
     }

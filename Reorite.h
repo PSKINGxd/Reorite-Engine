@@ -39,6 +39,7 @@
 
 // Visual Novel Features File
 #include "VN/Character.hpp"
+#include "VN/DialogueSystem.hpp"
 
 namespace Reorite{
     class About{
