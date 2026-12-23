@@ -11,21 +11,34 @@
 class ReoriteInit{
 protected:
     static bool Initializer(){
+        //LOG File
+        Reorite::System::CreateDirectories("Reorite");
+        std::ofstream LOG("Reorite/Initializer.log");
+        LOG << std::unitbuf;
+
         //Variables
         std::string Er;
         std::error_code mkDir;
         std::error_code delDir;
-        std::filesystem::path temp = "ReoriteStartupInitializer";
+        std::filesystem::path temp = "ReoriteStartupInitializerSetupAllThingAllTimeTemporaryFileNameDontMatterAtAllDontMindIt";
+        LOG << "Initializer Variables Configured!";
         
         std::filesystem::create_directories(temp, mkDir);
         if(mkDir){
+            LOG << mkDir.message();
+            LOG.close();
+
             Er = mkDir.message();
             Reorite::msgBoxA(Er.c_str());
             return false;
         }
+        LOG << "Created Directories Part: Successful!";
 
         std::ofstream tempfile(temp / "ReoriteTEMP.txt");
         if(!tempfile){
+            LOG << "Initializer Cannot Create Any Files";
+            LOG.close();
+
             ReoriteLog::error("Cannot Create Any Files");
             Reorite::msgBoxA("Cannot Create any Files");
             return false;
@@ -34,11 +47,16 @@ protected:
         tempfile.close();
         std::filesystem::remove_all(temp, delDir);
         if(delDir){
+            LOG << delDir.message();
+            LOG.close();
+
             Er = delDir.message();
             
             Reorite::msgBoxA(Er.c_str());
             return false;
         }
+        LOG << "Delete Temp File Part: Successful";
+        LOG.close();
 
         return true;
     }
