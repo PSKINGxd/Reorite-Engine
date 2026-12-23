@@ -18,6 +18,7 @@ namespace ReoriteText{
 
             font = TTF_OpenFont(file, size);
             if(!font){
+                ReoriteLog::warning("[DIALOGUE SYSTEM] Cannot Load Font");
                 Reorite::msgBoxA(TTF_GetError());
                 return false;
             }
@@ -33,6 +34,7 @@ namespace ReoriteText{
 
             surface = TTF_RenderText_Blended(font, text, Color);
             if(!surface){
+                ReoriteLog::warning("[DIALOGUE SYSTEM] Cannot Create Surface");
                 Reorite::msgBoxA(TTF_GetError());
                 return;
             }
@@ -41,6 +43,7 @@ namespace ReoriteText{
             SDL_FreeSurface(surface);
             surface = nullptr;
             if(!tex){
+                ReoriteLog::warning("[DIALOGUE SYSTEM] Cannot Create Texture from Surface");
                 Reorite::msgBoxA(SDL_GetError());
                 return;
             }
