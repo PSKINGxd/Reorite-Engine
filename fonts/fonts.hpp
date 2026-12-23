@@ -18,18 +18,21 @@ namespace ReoriteText{
 
             font = TTF_OpenFont(FontFilePath, size);
             if(!font){
+                ReoriteLog::warning("Cannot Load Font");
                 Reorite::msgBoxA(TTF_GetError(), EngWARNING);
                 return false;
             }
 
             surface = TTF_RenderText_Blended(font, text, color);
             if(!surface){
+                ReoriteLog::warning("Cannot Load Surface");
                 Reorite::msgBoxA(SDL_GetError(), EngWARNING);
                 return false;
             }
 
             fontTex = SDL_CreateTextureFromSurface(renderer, surface);
             if(!fontTex){
+                ReoriteLog::warning("Cannot Create Texture of Font");
                 SDL_FreeSurface(surface);
                 surface = nullptr;
                 return false;
@@ -55,6 +58,10 @@ namespace ReoriteText{
             if(fontTex){
                 SDL_DestroyTexture(fontTex);
                 fontTex = nullptr;
+            }
+            if(surface){
+                SDL_FreeSurface(surface);
+                surface = nullptr;
             }
             if(font){ 
                 TTF_CloseFont(font);

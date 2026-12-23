@@ -21,6 +21,7 @@ namespace Reorite{
 
                 image = IMG_Load(path);
                 if(!image){
+                    ReoriteLog::warning("Cannot Load Image");
                     Reorite::msgBoxA(IMG_GetError(), EngWARNING);
                     return;
                 }
@@ -28,6 +29,7 @@ namespace Reorite{
                 tex = SDL_CreateTextureFromSurface(renderer, image);
                 SDL_FreeSurface(image);
                 if(!tex){
+                    ReoriteLog::warning("Cannot Create Texture");
                     Reorite::msgBoxA(SDL_GetError(), EngWARNING);
                 }
             }
