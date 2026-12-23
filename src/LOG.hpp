@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-class PSLOG{
+class ReoriteLog{
 public:
     template<typename T>
     static void start(T msg = "START", bool Fseparator = false, bool Lseparator = true){ // console output
