@@ -27,16 +27,19 @@ namespace Reorite{
 
             SDL_SetMainReady();
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
+                ReoriteLog::error("SDL Init Failed");
                 Reorite::msgBoxA(SDL_GetError());
                 return false;
             }
 
             if((IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG) == 0){
+                ReoriteLog::error("IMG Init Failed");
                 Reorite::errorCleanup(IMG_GetError());
                 return false;
             }
 
             if(TTF_Init() == -1){
+                ReoriteLog::error("TTF Init Failed");
                 Reorite::errorCleanup(TTF_GetError());
                 return false;
             }
