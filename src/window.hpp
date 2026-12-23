@@ -21,14 +21,17 @@ namespace Reorite{
                 Reorite::msgBoxA("Initialization Process Failed");
                 return REOINIT;
             }
-
             std::ofstream hisen("Reorite/Engine Backend Init.log");
             hisen << std::unitbuf;
+
+            ReoriteLog::start(hisen, "Internal Initialization Step Passed");
             
             if(loadConfig) ReoriteSystem::Load();
             if(saveConfig) ReoriteSystem::Save();
 
             SDL_SetMainReady();
+            ReoriteLog::start(hisen, "Starting SDL Init");
+
             if(SDL_Init(SDL_INIT_VIDEO) != 0){
                 ReoriteLog::error(hisen, "SDL Init Failed");
                 hisen.close();
@@ -36,7 +39,9 @@ namespace Reorite{
                 Reorite::msgBoxA(SDL_GetError());
                 return false;
             }
-
+            ReoriteLog::ok(hisen, "SDL Init Passed");
+            
+            ReoriteLog::start("Starting IMG(SDL_image) Init");
             if((IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG) == 0){
                 ReoriteLog::error(hisen, "IMG Init Failed");
                 hisen.close();
@@ -44,7 +49,9 @@ namespace Reorite{
                 Reorite::errorCleanup(IMG_GetError());
                 return false;
             }
+            ReoriteLog::ok(hisen, "IMG Init Passed");
 
+            ReoriteLog::start(hisen, "Starting TTF Init");
             if(TTF_Init() == -1){
                 ReoriteLog::error(hisen, "TTF Init Failed");
                 hisen.close();
@@ -52,6 +59,8 @@ namespace Reorite{
                 Reorite::errorCleanup(TTF_GetError());
                 return false;
             }
+
+            ReoriteLog::ok(hisen, "TTF Loading Successfult");
 
             hisen.close();
 
@@ -66,23 +75,36 @@ namespace Reorite{
             std::ofstream hisen("Reorite/Renderer.log");
             hisen << std::unitbuf;
 
+            ReoriteLog::start(hisen, "Window Creation: Start");
             window = SDL_CreateWindow(Reorite::Window::name.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, Reorite::Window::width, Reorite::Window::height, SDL_WINDOW_SHOWN);
             if(!window){
-                ReoriteLog::error(hisen, "Window Creation Failed");
+                ReoriteLog::error(hisen, "Window Creation: Failed");
                 hisen.close();
 
                 Reorite::errorCleanup(SDL_GetError());
                 return false;
             }
 
+            ReoriteLog::info(hisen, "Using Name: " + Reorite::Window::name,     true, false);
+            ReoriteLog::info(hisen, "Using Width: " + Reorite::Window::width,   false, false);
+            ReoriteLog::info(hisen, "Using Height: " + Reorite::Window::height, false, true);
+
+            ReoriteLog::ok(hisen, "Window Creation: Successful");
+
+            ReoriteLog::start(hisen, "Starting Renderer");
             renderer = SDL_CreateRenderer(window, -1, (Reorite::System::GPU ? SDL_RENDERER_ACCELERATED : SDL_RENDERER_SOFTWARE) | (Reorite::System::Vsync ? SDL_RENDERER_PRESENTVSYNC : 0));
             if(!renderer){
-                ReoriteLog::error(hisen, "Renderer Creation Failed");
+                ReoriteLog::error(hisen, "Renderer Failed");
                 hisen.close();
 
                 Reorite::errorCleanup(SDL_GetError());
                 return false;
             }
+
+            ReoriteLog::info(hisen, "Using Vsync?: " + Reorite::System::Vsync, true, false);
+            ReoriteLog::info(hisen, "Using GPU?: " + Reorite::System::GPU, false, true);
+
+            ReoriteLog::ok("Renderer Passed");
 
             hisen.close();
 
