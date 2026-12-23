@@ -1,0 +1,15 @@
+[START] Window Creation: Start
+=======================================
+=======================================
+[INFO] Using Name: Reorite Engine
+[INFO] _t; _Traits = std::char_traits<wchar_t>; _Alloc = std::allocator<wchar_t>; reference = wchar_t&; size_type = long long unsigned int]
+[INFO] valid
+=======================================
+[OK] Window Creation: Successful
+=======================================
+[START] Starting Renderer
+=======================================
+=======================================
+[INFO] sing Vsync?: 
+[INFO] sing GPU?: 
+=======================================

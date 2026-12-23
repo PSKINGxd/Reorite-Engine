@@ -1,0 +1,12 @@
+[START] Internal Initialization Step Passed
+=======================================
+[START] Starting SDL Init
+=======================================
+[OK] SDL Init Passed
+=======================================
+[OK] IMG Init Passed
+=======================================
+[START] Starting TTF Init
+=======================================
+[OK] TTF Loading Successfult
+=======================================
