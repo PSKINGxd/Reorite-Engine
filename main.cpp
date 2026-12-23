@@ -26,10 +26,13 @@ int main(){
     Reorite::MainRectColor::colorG = 100;   //} Rectangle Main Color
     Reorite::MainRectColor::colorB = 50;    //}
 
+    int x, y;
+
     while(Reorite::Running()){
         Reorite::Update();
 
         Reorite::Mouse::FuncExampleKeys();
+        Reorite::Mouse::GetMousePosition(x, y);
         Reorite::Keyboard::FuncExampleKeys();
 
         Reorite::Draw::Point(50, 50);
@@ -48,7 +51,7 @@ int main(){
         //image.Draw(500, 100, 800, 800); // x, y, w, h dimentions
 
         //Font Renderer
-        //text.Draw(60, 2);
+        text.Draw(60, 2);
 
         //Character System
         A.Say("Hi");
