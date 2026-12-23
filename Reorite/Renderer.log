@@ -2,14 +2,16 @@
 =======================================
 =======================================
 [INFO] Using Name: Reorite Engine
-[INFO] _t; _Traits = std::char_traits<wchar_t>; _Alloc = std::allocator<wchar_t>; reference = wchar_t&; size_type = long long unsigned int]
-[INFO] valid
+[INFO] Using Width: 800
+[INFO] Using Height: 600
 =======================================
 [OK] Window Creation: Successful
 =======================================
 [START] Starting Renderer
 =======================================
 =======================================
-[INFO] sing Vsync?: 
-[INFO] sing GPU?: 
+[INFO] Using Vsync?: True
+[INFO] Using GPU?: True
+=======================================
+[OK] Renderer Passed
 =======================================
