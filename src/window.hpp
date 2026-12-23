@@ -104,7 +104,7 @@ namespace Reorite{
             ReoriteLog::info(hisen, "Using Vsync?: " + std::string(Reorite::System::Vsync ? "True" : "False"), true, false);
             ReoriteLog::info(hisen, "Using GPU?: " + std::string(Reorite::System::GPU ? "True" : "False"), false, true);
 
-            ReoriteLog::ok("Renderer Passed");
+            ReoriteLog::ok(hisen, "Renderer Passed");
 
             hisen.close();
 
