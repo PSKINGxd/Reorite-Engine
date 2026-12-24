@@ -3,6 +3,8 @@
 ## Version 0.2.0 - VIDEO PLAYER
 ### **NEW**
 - Now the Engine is Trying to Use FFmpeg Backend to play Video & Audio
+### ***NOTICE***
+- FROM NOW ON DO NOT USE VS CODE DEBUGGER USE `CMakeList.txt` for COMPILING
 
 ## Version 0.1.9 - ERROR FOUNDER
 ### **NEW**
