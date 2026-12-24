@@ -123,7 +123,7 @@ For the authoritative release notes, see [CHANGELOG.md](CHANGELOG.md).
 | 0.1.3 | Changed error marks to warnings in selected areas |
 | 0.1.4 | Replaced the Windows-specific message-box API with SDL's message-box API |
 | 0.1.5 | Updated `Reorite::errorCleanup()` parameter names to avoid clashes with global names; cleanup pointer behavior still requires careful verification |
-
+| X.X.X | For More Release/Alpha/Beta Builds See [CHANGELOG](CHANGELOG.md) |
 ---
 
 **Reorite Engine**
