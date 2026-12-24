@@ -1,9 +1,9 @@
 [START] Window Creation: Start
 =======================================
 =======================================
-[INFO] Using Name: Reorite Engine
-[INFO] Using Width: 800
-[INFO] Using Height: 600
+[INFO] Using Name: Reorite
+[INFO] Using Width: 1280
+[INFO] Using Height: 720
 =======================================
 [OK] Window Creation: Successful
 =======================================
@@ -11,7 +11,7 @@
 =======================================
 =======================================
 [INFO] Using Vsync?: True
-[INFO] Using GPU?: True
+[INFO] Using GPU?: CPU
 =======================================
 [OK] Renderer Passed
 =======================================
