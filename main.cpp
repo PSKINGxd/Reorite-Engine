@@ -44,8 +44,9 @@ int main(){
     while(Reorite::Running()){
         Reorite::Update();
 
+        video.Update();
+
         Reorite::Mouse::FuncExampleKeys();
-        Reorite::Mouse::GetMousePosition(x, y);
         Reorite::Keyboard::FuncExampleKeys();
 
         Reorite::Draw::Point(50, 50);
@@ -70,7 +71,6 @@ int main(){
         A.Say("Hi");
 
         video.Render(0, 0, 800, 600);
-        video.Play();
 
         Reorite::Render();
     }
