@@ -64,7 +64,8 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         inline static int height = 600;
     };
     namespace System{ /* System Level Configuration */
-        bool SplashScreen = true;
+        bool SplashScreen = true; // Splash Screen Config
+        inline const char* SplashVideoPath = "docs\\Videos\\InternalEngineSplashScreen.mp4"; // Video displayed when the engine starts
         bool Vsync = false;
         enum class RendererType{
             Software,
