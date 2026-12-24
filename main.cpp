@@ -11,6 +11,10 @@ int main(){
         return -1;
     }
 
+    Reorite::About::Engine();
+    Reorite::About::License();
+    Reorite::About::LibrariesUsed();
+
     Reorite::Image::Texture image;
     image.Load("docs/reorite-engine-logo.png"); // Maintain only PNG Will Work
 
