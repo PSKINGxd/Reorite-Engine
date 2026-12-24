@@ -13,13 +13,6 @@ int main(){
         return -1;
     }
 
-    ReoriteVN::Video video;
-    if(!video.Load("docs/Videos/PS.mp4", true)){
-        ReoriteLog::error("Video Cannot Load");
-        Reorite::errorCleanup("Video Cannot Load");
-        return -1;
-    }
-
     Reorite::About::Engine();
     Reorite::About::License();
     Reorite::About::LibrariesUsed();
@@ -43,8 +36,6 @@ int main(){
 
     while(Reorite::Running()){
         Reorite::Update();
-
-        video.Update();
 
         Reorite::Mouse::FuncExampleKeys();
         Reorite::Keyboard::FuncExampleKeys();
@@ -70,12 +61,8 @@ int main(){
         //Character System
         A.Say("Hi");
 
-        video.Render(0, 0, 800, 600);
-
         Reorite::Render();
     }
-
-    video.Unload();
 
     A.Unload(); // Unload Character(Even tough it Have Destructor But it's a Good Habit ;) )
     text.Cleanup(); // Aleays Cleanup after Drawing to Release Used Resources
