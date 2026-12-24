@@ -64,8 +64,13 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         inline static int height = 600;
     };
     namespace System{ /* System Level Configuration */
-        inline static bool Vsync = true;
-        inline static bool GPU = false;
+        bool Vsync = false;
+        enum class RendererType{
+            Software,
+            Accelerated
+        };
+
+        inline static RendererType renderer = RendererType::Software;
     };
 }
 

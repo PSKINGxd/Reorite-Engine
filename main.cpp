@@ -1,11 +1,11 @@
 #include "Reorite.h"
 
 int main(){
-    Reorite::Window::name = "Reorite Engine";   //}
-    Reorite::Window::width = 800;               //}
-    Reorite::Window::height = 600;              //}  System
-    Reorite::System::GPU = true;                //}  Config
-    Reorite::System::Vsync = true;              //}
+    Reorite::Window::name = "Reorite Engine";
+    Reorite::Window::width = 800;
+    Reorite::Window::height = 600;
+    Reorite::System::renderer = Reorite::System::RendererType::Accelerated;
+    Reorite::System::Vsync = true;
     if(!Reorite::Start::Init(false, true)){
         std::cerr << "Init Failed" << std::endl;
         return -1;

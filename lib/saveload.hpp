@@ -22,6 +22,7 @@ namespace ReoriteSaveLoad{
     }
     static void Save(){
         json save;
+        bool rendererB = (Reorite::System::renderer == Reorite::System::RendererType::Accelerated) ? true : false;
         std::filesystem::path savepath = "Reorite";
         CreateDir(savepath);
 
@@ -35,7 +36,7 @@ namespace ReoriteSaveLoad{
         save["Screen"]["Width"] = Reorite::Window::width;
         save["Screen"]["Height"]= Reorite::Window::height;
         save["Screen"]["Vsync"] = Reorite::System::Vsync;
-        save["Screen"]["GPU"]   = Reorite::System::GPU;
+        save["Screen"]["GPU"]   = rendererB;
 
         savefile << save.dump(4);
         savefile.close();
@@ -44,6 +45,7 @@ namespace ReoriteSaveLoad{
     static void Load(){
         json load;
         std::filesystem::path loadpath = "Reorite/Renderer Configuration.json";
+        bool rendererB = (Reorite::System::renderer == Reorite::System::RendererType::Accelerated) ? true : false;
 
         std::ifstream loadfile(loadpath);
 
@@ -55,10 +57,10 @@ namespace ReoriteSaveLoad{
 
         loadfile >> load;
         loadfile.close();
-        Reorite::Window::name  = load["Screen"]["Title"];
-        Reorite::Window::width = load["Screen"]["Width"];
-        Reorite::Window::height= load["Screen"]["Height"];
-        Reorite::System::Vsync = load["Screen"]["Vsync"];
-        Reorite::System::GPU   = load["Screen"]["GPU"];
+        Reorite::Window::name    = load["Screen"]["Title"];
+        Reorite::Window::width   = load["Screen"]["Width"];
+        Reorite::Window::height  = load["Screen"]["Height"];
+        Reorite::System::Vsync   = load["Screen"]["Vsync"];
+        Reorite::System::renderer= load["Screen"]["GPU"];
     }
 }

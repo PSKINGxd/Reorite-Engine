@@ -92,7 +92,7 @@ namespace Reorite{
             ReoriteLog::ok(hisen, "Window Creation: Successful");
 
             ReoriteLog::start(hisen, "Starting Renderer");
-            renderer = SDL_CreateRenderer(window, -1, (Reorite::System::GPU ? SDL_RENDERER_ACCELERATED : SDL_RENDERER_SOFTWARE) | (Reorite::System::Vsync ? SDL_RENDERER_PRESENTVSYNC : 0));
+            renderer = SDL_CreateRenderer(window, -1, (Reorite::System::renderer == Reorite::System::RendererType::Accelerated ? SDL_RENDERER_ACCELERATED : SDL_RENDERER_SOFTWARE)| (Reorite::System::Vsync ? SDL_RENDERER_PRESENTVSYNC : 0));
             if(!renderer){
                 ReoriteLog::error(hisen, "Renderer Failed");
                 hisen.close();
@@ -101,8 +101,9 @@ namespace Reorite{
                 return false;
             }
 
+            const char* rendererN = (Reorite::System::renderer == Reorite::System::RendererType::Accelerated) ? "GPU" : "CPU";
             ReoriteLog::info(hisen, "Using Vsync?: " + std::string(Reorite::System::Vsync ? "True" : "False"), true, false);
-            ReoriteLog::info(hisen, "Using GPU?: " + std::string(Reorite::System::GPU ? "True" : "False"), false, true);
+            ReoriteLog::info(hisen, "Using GPU?: " + std::string(rendererN), false, true);
 
             ReoriteLog::ok(hisen, "Renderer Passed");
 
