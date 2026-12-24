@@ -1,16 +1,16 @@
 [START] Window Creation: Start
 =======================================
 =======================================
-[INFO] Using Name: Reorite
-[INFO] Using Width: 1280
-[INFO] Using Height: 720
+[INFO] Using Name: Video Test
+[INFO] Using Width: 800
+[INFO] Using Height: 600
 =======================================
 [OK] Window Creation: Successful
 =======================================
 [START] Starting Renderer
 =======================================
 =======================================
-[INFO] Using Vsync?: True
+[INFO] Using Vsync?: False
 [INFO] Using GPU?: CPU
 =======================================
 [OK] Renderer Passed
