@@ -127,7 +127,7 @@ int main(){
     Reorite::Window::width = 800;
     Reorite::Window::height = 600;
 
-    Reorite::System::GPU = true;
+    Reorite::System::renderer = Reorite::System::RendererType::Accelerated;
     Reorite::System::Vsync = true;
 
     if(!Reorite::Start::Init()){
@@ -205,21 +205,40 @@ These values are used when the SDL2 window is created. Changing the variables af
 
 ## 7. System Configuration
 
-Reorite provides renderer settings:
+Reorite provides renderer configuration through `Reorite::System::Renderer` and `Reorite::System::Vsync`.
+
+### Renderer Settings
 
 | Variable | Type | Default | Description |
-|---|---|---:|---|
-| `Reorite::System::GPU` | `bool` | `false` | Requests accelerated rendering when enabled; otherwise requests software rendering. |
+|---|---|---|---|
+| `Reorite::System::Renderer` | `RendererType` | `Software` | Selects between hardware-accelerated and software rendering. |
 | `Reorite::System::Vsync` | `bool` | `true` | Requests synchronized frame presentation. |
 
-Example:
+### RendererType
 
 ```cpp
-Reorite::System::GPU = true;
+enum class RendererType
+{
+    Software,
+    Accelerated
+};
+```
+
+### Example
+
+```cpp
+Reorite::System::Renderer = Reorite::System::RendererType::Accelerated;
+
 Reorite::System::Vsync = true;
 ```
 
-Actual renderer and VSync behavior depends on the SDL version, platform backend and available hardware. Enabling GPU rendering does not guarantee that every system will provide the same rendering behavior.
+To use software rendering:
+
+```cpp
+Reorite::System::Renderer = Reorite::System::RendererType::Software;
+```
+
+**Note:** `Accelerated` requests hardware-accelerated rendering through SDL. Actual hardware acceleration depends on the system and available SDL rendering drivers.
 
 ## 8. Background and Drawing Colors
 
