@@ -1,6 +1,8 @@
 #include "Reorite.h"
+#include "VN/Video.hpp"
 
 int main(){
+    std::cout << "Main Started" << std::endl;
     Reorite::Window::name = "Reorite Engine";
     Reorite::Window::width = 800;
     Reorite::Window::height = 600;
@@ -8,6 +10,13 @@ int main(){
     Reorite::System::Vsync = true;
     if(!Reorite::Start::Init(false, true)){
         std::cerr << "Init Failed" << std::endl;
+        return -1;
+    }
+
+    ReoriteVN::Video video;
+    if(!video.Load("docs/Videos/PS.mp4", true)){
+        ReoriteLog::error("Video Cannot Load");
+        Reorite::errorCleanup("Video Cannot Load");
         return -1;
     }
 
@@ -60,8 +69,13 @@ int main(){
         //Character System
         A.Say("Hi");
 
+        video.Render(0, 0, 800, 600);
+        video.Play();
+
         Reorite::Render();
     }
+
+    video.Unload();
 
     A.Unload(); // Unload Character(Even tough it Have Destructor But it's a Good Habit ;) )
     text.Cleanup(); // Aleays Cleanup after Drawing to Release Used Resources
