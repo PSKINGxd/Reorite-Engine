@@ -1,5 +1,11 @@
 # Reorite Engine Changelog
 
+## Version 0.2.1 - VIDEO PLAYER
+### NEW
+- Added Engine Splash Screen. Can be modified with `Reorite::System::SplashVideoPath`(Path for File) or `Reorite::System::SplashScreen`(BOOL VAlue)
+### FIXED
+- Successfully Made Video Player Risk Free
+
 ## Version 0.2.0 - VIDEO PLAYER
 ### **NEW**
 - Now the Engine is Trying to Use FFmpeg Backend to play Video & Audio
