@@ -1,43 +1,47 @@
 # Reorite Engine Changelog
 
+## Version 0.2.0 - VIDEO PLAYER
+### **NEW**
+- Now the Engine is Trying to Use FFmpeg Backend to play Video & Audio
+
 ## Version 0.1.9 - ERROR FOUNDER
-### NEW
+### **NEW**
 - Added LOG Files to better Understand where the Program Crashed
 
 ## Version 0.1.8 - PREPARING FOR FULL STABLE RELEASE
-### NEW
+### **NEW**
 - Made Character Class & Small Dialogue System with That
-### FIXED
+### **FIXED**
 - Now `Reorite::Dialogue` can be used for Anyone, It's Font Renderer but with Better Handling just
 
 ## Version 0.1.7 - Visual Novel Features Update
-### NEW
+### **NEW**
 - Added 'Dialogue' System(BETA SYSTEM, Don't use Until a Documentation Made or Changelog Provide, or Memory Leak Can Happen😔)
 
 ## Version 0.1.6 - BUILDER
-### NEW
+### **NEW**
 - Added `CMakeLists.txt` to Compile Full Project.
 
-### FIXED
+### **FIXED**
 - Added `Unload()` to `Load()` Function for Backup(No, It's not for Rendering :[ )
 - Added Vsync State to `Reorite::Mouse::FuncExampleKeys()` for Backup
 
 ## Version 0.1.5 - PREPARING FOR FULL STABLE RELEASE
-### FIXED
+### **FIXED**
 - Fix `Reorite::errorCleanup()` Function so It Dosen't Clash with Global Variables like Renderer & Window :)
 
 ## Version 0.1.4 - PREPARING FOR FULL STABLE RELEASE
-### NEW
+### **NEW**
 - Using SDL Message Box to Start Supporting Cross-Platform Support
 
 ## Version 0.1.3 - PREPARING FOR FULL STABLE RELEASE
-### FIXED
+### **FIXED**
 - Change the Error mark to Warning in some Areas
 
 ## Version 0.1.2 - PREPARING FOR FULL STABLE RELEASE
 - Added Font Rendering System
 
-### FIXED
+### **FIXED**
 - Made a Destructor in Image System & Font Rendering System
 - Make Documentation more Cleaner
 
