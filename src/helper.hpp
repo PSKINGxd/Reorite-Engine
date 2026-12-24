@@ -64,6 +64,7 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         inline static int height = 600;
     };
     namespace System{ /* System Level Configuration */
+        bool SplashScreen = true;
         bool Vsync = false;
         enum class RendererType{
             Software,
