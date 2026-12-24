@@ -27,6 +27,10 @@ set(FFMPEG_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/third_party/FFmpeg")
 
 add_executable(ReoriteEngine main.cpp)
 
+if(MINGW) 
+    target_link_options(ReoriteEngine PRIVATE -mconsole)
+endif()
+
 target_include_directories(ReoriteEngine PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     "${FFMPEG_ROOT}/include"
