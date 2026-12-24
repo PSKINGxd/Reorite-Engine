@@ -39,7 +39,7 @@ namespace Reorite {
 
             // IsPlaying() also makes this loop exit if decoding fails.
             // IsFinished() distinguishes normal EOF from an early stop.
-            while (Reorite::Running() && splash.IsFinished()) {
+            while (Reorite::Running() && !splash.IsFinished()) {
                 Reorite::Update();
 
                 splash.Update();

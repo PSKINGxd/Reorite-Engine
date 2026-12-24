@@ -112,7 +112,11 @@ namespace Reorite{
 
             hisen.close();
 
-            if(Reorite::System::SplashScreen) Reorite::Splash::Show();
+            if(Reorite::System::SplashScreen){ 
+                if(!Reorite::Splash::Show()){
+                    std::cerr << "[Reorite Splash] Playback Failed." << std::endl;
+                };
+            }
 
             return true;
         }
