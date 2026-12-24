@@ -22,7 +22,6 @@ namespace ReoriteSaveLoad{
     }
     static void Save(){
         json save;
-        bool rendererB = (Reorite::System::renderer == Reorite::System::RendererType::Accelerated) ? true : false;
         std::filesystem::path savepath = "Reorite";
         CreateDir(savepath);
 
@@ -36,7 +35,7 @@ namespace ReoriteSaveLoad{
         save["Screen"]["Width"] = Reorite::Window::width;
         save["Screen"]["Height"]= Reorite::Window::height;
         save["Screen"]["Vsync"] = Reorite::System::Vsync;
-        save["Screen"]["GPU"]   = rendererB;
+        save["Screen"]["GPU"]   = (Reorite::System::renderer == Reorite::System::RendererType::Accelerated) ? "Accelerated" : "Software";
 
         savefile << save.dump(4);
         savefile.close();
@@ -57,10 +56,14 @@ namespace ReoriteSaveLoad{
 
         loadfile >> load;
         loadfile.close();
-        Reorite::Window::name    = load["Screen"]["Title"];
-        Reorite::Window::width   = load["Screen"]["Width"];
-        Reorite::Window::height  = load["Screen"]["Height"];
-        Reorite::System::Vsync   = load["Screen"]["Vsync"];
-        Reorite::System::renderer= load["Screen"]["GPU"];
+        Reorite::Window::name    = load.at("Screen").at("Title").get<std::string>();
+        Reorite::Window::width   = load.at("Screen").at("Width").get<int>();
+        Reorite::Window::height  = load.at("Screen").at("Height").get<int>();
+        Reorite::System::Vsync   = load.at("Screen").at("Vsync").get<bool>();
+        std::string renderer= load.at("Screen").at("GPU").get<std::string>();
+
+        if(renderer == "Accelerated") Reorite::System::renderer = Reorite::System::RendererType::Accelerated;
+        else if(renderer == "Software") Reorite::System::renderer = Reorite::System::RendererType::Software;
+        else Reorite::System::renderer = Reorite::System::RendererType::Software;
     }
 }
