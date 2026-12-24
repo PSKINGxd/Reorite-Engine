@@ -67,8 +67,6 @@ namespace Reorite{
 
             hisen.close();
 
-            if(Reorite::System::SplashScreen) Reorite::Splash::Show();
-
             return true;
         }
     public:
@@ -113,6 +111,8 @@ namespace Reorite{
             ReoriteLog::ok(hisen, "Renderer Passed");
 
             hisen.close();
+
+            if(Reorite::System::SplashScreen) Reorite::Splash::Show();
 
             return true;
         }
