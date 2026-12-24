@@ -17,11 +17,6 @@ Thank You
 // Reorite engine startup splash-screen configuration.
 namespace Reorite {
 
-    namespace System {
-        // Set this to false to skip the engine splash screen.
-        inline bool SplashScreen = true;
-    }
-
     namespace Splash {
 
         // Change this path to your Manim-rendered intro video.
@@ -44,7 +39,7 @@ namespace Reorite {
 
             // IsPlaying() also makes this loop exit if decoding fails.
             // IsFinished() distinguishes normal EOF from an early stop.
-            while (Reorite::Running() && splash.IsPlaying()) {
+            while (Reorite::Running() && splash.IsFinished()) {
                 Reorite::Update();
 
                 splash.Update();

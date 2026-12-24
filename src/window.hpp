@@ -9,6 +9,9 @@
 #include "helper.hpp"
 #include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
+namespace Reorite::Splash{
+    static bool Show();
+}
 
 inline SDL_Event e;
 
@@ -63,6 +66,8 @@ namespace Reorite{
             ReoriteLog::ok(hisen, "TTF Loading Successfult");
 
             hisen.close();
+
+            if(Reorite::System::SplashScreen) Reorite::Splash::Show();
 
             return true;
         }
@@ -142,3 +147,5 @@ namespace Reorite{
         SDL_RenderPresent(renderer);
     }
 }
+
+#include "lib/Splash.hpp"
