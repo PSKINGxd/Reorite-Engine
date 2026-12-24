@@ -211,7 +211,7 @@ Reorite provides renderer configuration through `Reorite::System::Renderer` and 
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
-| `Reorite::System::Renderer` | `RendererType` | `Software` | Selects between hardware-accelerated and software rendering. |
+| `Reorite::System::renderer` | `RendererType` | `Software` | Selects between hardware-accelerated and software rendering. |
 | `Reorite::System::Vsync` | `bool` | `true` | Requests synchronized frame presentation. |
 
 ### RendererType
@@ -227,7 +227,7 @@ enum class RendererType
 ### Example
 
 ```cpp
-Reorite::System::Renderer = Reorite::System::RendererType::Accelerated;
+Reorite::System::renderer = Reorite::System::RendererType::Accelerated;
 
 Reorite::System::Vsync = true;
 ```
@@ -235,7 +235,7 @@ Reorite::System::Vsync = true;
 To use software rendering:
 
 ```cpp
-Reorite::System::Renderer = Reorite::System::RendererType::Software;
+Reorite::System::renderer = Reorite::System::RendererType::Software;
 ```
 
 **Note:** `Accelerated` requests hardware-accelerated rendering through SDL. Actual hardware acceleration depends on the system and available SDL rendering drivers.
