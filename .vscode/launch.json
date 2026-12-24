@@ -16,7 +16,7 @@
             "externalConsole": false,
             "MIMode": "gdb",
             "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
-            "preLaunchTask": "sdl Build",
+            "preLaunchTask": "CMake: Configure",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",

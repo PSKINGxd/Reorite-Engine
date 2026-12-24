@@ -1,23 +1,36 @@
 {
+    "version": "2.0.0",
     "tasks": [
         {
-            "type": "cppbuild",
-            "label": "sdl Build",
-            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "label": "CMake: Configure",
+            "type": "process",
+            "command": "cmake",
             "args": [
-                "-fdiagnostics-color=always",
-                "-g",
-                "-std=c++17",
-                "-mconsole",
-                "-I",
+                "-S",
                 "${workspaceFolder}",
-                "${file}",
-                "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe",
-                "-lmingw32",
-                "-lSDL2",
-                "-lSDL2_image",
-                "-lSDL2_ttf"
+                "-B",
+                "${workspaceFolder}/build",
+                "-G",
+                "Ninja",
+                "-DCMAKE_BUILD_TYPE=Debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Configure Reorite Engine using CMake and Ninja"
+        },
+        {
+            "label": "CMake: Build",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build",
+                "--parallel"
+            ],
+            "dependsOn": [
+                "CMake: Configure"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -29,8 +42,20 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Framework Build Task"
+            "detail": "Build Reorite Engine with all CMake dependencies"
+        },
+        {
+            "label": "Run Reorite Engine",
+            "type": "process",
+            "command": "${workspaceFolder}/build/ReoriteEngine.exe",
+            "dependsOn": [
+                "CMake: Build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "Build and launch Reorite Engine"
         }
-    ],
-    "version": "2.0.0"
+    ]
 }
