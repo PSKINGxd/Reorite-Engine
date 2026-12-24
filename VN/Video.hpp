@@ -68,6 +68,9 @@ namespace ReoriteVN {
         bool demuxEOF = false;
         bool flushSent = false;
 
+        // Becomes true only when FFmpeg confirms that no decoded frames remain.
+        bool finished = false;
+
         // Video timing
         double clockSeconds = 0.0;
         double frameTime = 0.0;
@@ -138,9 +141,12 @@ namespace ReoriteVN {
                     return true;
                 }
 
-                // Decoder has finished processing the stream
-                if (result == AVERROR_EOF)
+                // Decoder has finished processing the stream.
+                // At this point FFmpeg has no more frames to return.
+                if (result == AVERROR_EOF) {
+                    finished = true;
                     return false;
+                }
 
                 // Decoder needs another packet
                 if (result != AVERROR(EAGAIN))
@@ -449,6 +455,12 @@ namespace ReoriteVN {
             return playing;
         }
 
+        // Check whether decoding reached the actual end of the video.
+        // This remains false if playback stopped because of a decoding error.
+        bool IsFinished() const {
+            return finished;
+        }
+
         // Check whether a video is loaded
         bool IsLoaded() const {
             return loaded;
@@ -518,6 +530,7 @@ namespace ReoriteVN {
 
             demuxEOF = false;
             flushSent = false;
+            finished = false;
 
             pixels.clear();
         }
