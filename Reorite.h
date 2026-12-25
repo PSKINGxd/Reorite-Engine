@@ -23,7 +23,6 @@
 
 // Library Files
 #include "lib/drawing.hpp"
-#include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
 #include "lib/Splash.hpp"
 
