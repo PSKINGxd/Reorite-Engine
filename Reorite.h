@@ -25,6 +25,7 @@
 #include "lib/drawing.hpp"
 #include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
+#include "lib/Splash.hpp"
 
 // Image Files
 #include "image/loadimage.hpp"
@@ -39,6 +40,7 @@
 
 // Visual Novel Features File
 #include "VN/Character.hpp"
+#include "VN/Video.hpp"
 
 namespace Reorite{
     class About{
