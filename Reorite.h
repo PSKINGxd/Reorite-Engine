@@ -24,7 +24,6 @@
 // Library Files
 #include "lib/drawing.hpp"
 #include "lib/saveload.hpp"
-#include "lib/Splash.hpp"
 
 // Image Files
 #include "image/loadimage.hpp"
