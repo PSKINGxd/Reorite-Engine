@@ -82,7 +82,7 @@ namespace Reorite{
             std::cout << "SDL_image : zlib License" << std::endl;
             std::cout << "SDL_ttf : zlip License" << std::endl;
             std::cout << "nlohmann/json : MIT License" << std::endl;
-            std::cout << "FFmpeg: LGPL-v3 or later License" << std::endl;
+            std::cout << "FFmpeg(Internally): LGPL-v3 or later License" << std::endl;
             std::cout << "\n" << std::endl;
         }
     };
