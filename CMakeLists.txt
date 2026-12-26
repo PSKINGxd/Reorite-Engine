@@ -1,3 +1,26 @@
+
+cmake_minimum_required(VERSION 3.20)
+
+project(ReoriteEngine VERSION 1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# SDL2 Dependencies
+find_package(PkgConfig REQUIRED)
+
+pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
+pkg_check_modules(SDL2_IMAGE REQUIRED IMPORTED_TARGET SDL2_image)
+pkg_check_modules(SDL2_TTF REQUIRED IMPORTED_TARGET SDL2_ttf)
+
+# Create Engine Executable FIRST
+add_executable(ReoriteEngine main.cpp)
+
+if(MINGW)
+    target_link_options(ReoriteEngine PRIVATE -mconsole)
+endif()
+
 # FFmpeg - Splash Screen Only
 set(FFMPEG_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/third_party/FFmpeg")
 
