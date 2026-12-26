@@ -1,9 +1,13 @@
 # Reorite Engine Changelog
 
+## Version 0.2.2 - VIDEO PLAYER
+### **NEW**
+- Removed Video Player from the Engine to make it a Other Repository to avoid Complex Source Code(Sorry to Say)
+
 ## Version 0.2.1 - VIDEO PLAYER
-### NEW
+### **NEW**
 - Added Engine Splash Screen. Can be modified with `Reorite::System::SplashVideoPath`(Path for File) or `Reorite::System::SplashScreen`(BOOL VAlue)
-### FIXED
+### **FIXED**
 - Successfully Made Video Player Risk Free
 
 ## Version 0.2.0 - VIDEO PLAYER
