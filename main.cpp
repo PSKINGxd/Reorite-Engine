@@ -39,17 +39,17 @@ int main(){
         Reorite::Mouse::FuncExampleKeys();
         Reorite::Keyboard::FuncExampleKeys();
 
-        Reorite::Draw::Point(50, 50);
-        Reorite::Draw::Line(100, 100, 300, 200);
+        Reorite2D::Draw::Point(50, 50);
+        Reorite2D::Draw::Line(100, 100, 300, 200);
 
-        Reorite::Draw::HorizontalLine(100, 250, 200);
-        Reorite::Draw::VerticalLine(350, 100, 150);
+        Reorite2D::Draw::HorizontalLine(100, 250, 200);
+        Reorite2D::Draw::VerticalLine(350, 100, 150);
 
-        Reorite::Draw::Rectangle(10, 100, 40, 60);
-        Reorite::Draw::RectangleBound(100, 200, 50, 50);
+        Reorite2D::Draw::Rectangle(10, 100, 40, 60);
+        Reorite2D::Draw::RectangleBound(100, 200, 50, 50);
 
-        Reorite::Draw::Circle(450, 200, 50);
-        Reorite::Draw::FilledCircle(600, 200, 50);
+        Reorite2D::Draw::Circle(450, 200, 50);
+        Reorite2D::Draw::FilledCircle(600, 200, 50);
 
         // image.Draw(100, 100); // x, y location
         //image.Draw(500, 100, 800, 800); // x, y, w, h dimentions
