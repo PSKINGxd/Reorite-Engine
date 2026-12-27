@@ -5,7 +5,7 @@
 #include <cmath>
 #include "src/helper.hpp"
 
-namespace Reorite{
+namespace Reorite2D{
     class Draw{ /* List of Drawing Tools for Renderer */
     private:
         static void ApplyColor(){
