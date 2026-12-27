@@ -296,14 +296,14 @@ Reorite::Render();
 ### Available drawing functions
 
 ```cpp
-Reorite::Draw::Point(x, y);
-Reorite::Draw::Line(x1, y1, x2, y2);
-Reorite::Draw::HorizontalLine(x, y, width);
-Reorite::Draw::VerticalLine(x, y, height);
-Reorite::Draw::Rectangle(x, y, width, height);
-Reorite::Draw::RectangleBound(x, y, width, height);
-Reorite::Draw::Circle(x, y, radius);
-Reorite::Draw::FilledCircle(x, y, radius);
+Reorite2D::Draw::Point(x, y);
+Reorite2D::Draw::Line(x1, y1, x2, y2);
+Reorite2D::Draw::HorizontalLine(x, y, width);
+Reorite2D::Draw::VerticalLine(x, y, height);
+Reorite2D::Draw::Rectangle(x, y, width, height);
+Reorite2D::Draw::RectangleBound(x, y, width, height);
+Reorite2D::Draw::Circle(x, y, radius);
+Reorite2D::Draw::FilledCircle(x, y, radius);
 ```
 
 | Function | Description |
