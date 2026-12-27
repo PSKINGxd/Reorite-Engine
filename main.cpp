@@ -27,6 +27,10 @@ int main(){
     A.FontFilePath = "docs/Roboto-Regular.ttf";
     A.Define("PS");
 
+    Reorite::Audio::Music music;
+    music.Load("docs/example.mp3"); // Can't use any music cause of copyright
+    music.Play();
+
     Reorite::MainRectColor::colorR = 255;   //}
     Reorite::MainRectColor::colorG = 100;   //} Rectangle Main Color
     Reorite::MainRectColor::colorB = 50;    //}
@@ -63,6 +67,7 @@ int main(){
         Reorite::Render();
     }
 
+    music.Unload();
     A.Unload(); // Unload Character(Even tough it Have Destructor But it's a Good Habit ;) )
     text.Cleanup(); // Aleays Cleanup after Drawing to Release Used Resources
     image.Unload(); // Always Unload after Drawing & Quitting the Renderer

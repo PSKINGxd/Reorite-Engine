@@ -4,6 +4,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_ttf.h>
+#include <SDL2/SDL_mixer.h>
 #include <string>
 
 #include "helper.hpp"
@@ -63,7 +64,17 @@ namespace Reorite{
                 return false;
             }
 
-            ReoriteLog::ok(hisen, "TTF Loading Successfult");
+            ReoriteLog::ok(hisen, "TTF Loading Successful");
+
+            ReoriteLog::start(hisen, "Starting MIXER Init");
+            if((Mix_Init(MIX_INIT_MP3) & MIX_INIT_MP3) != MIX_INIT_MP3){
+                ReoriteLog::error(hisen, "Mix Init Failed");
+                hisen.close();
+
+                Reorite::errorCleanup(Mix_GetError());
+                return false;
+            }
+            ReoriteLog::ok(hisen, "MIXER INIT Successful");
 
             hisen.close();
 

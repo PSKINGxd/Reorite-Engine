@@ -3,6 +3,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
 #include <SDL2/SDL_ttf.h>
+#include <SDL2/SDL_mixer.h>
 #include <filesystem>
 #include <string>
 #include "LOG.hpp"
@@ -35,6 +36,10 @@ namespace Reorite{ /* Gives Useful Reorite Engine Functions */
         }
 
         if(termination){
+            Mix_HaltMusic();
+            Mix_CloseAudio();
+            Mix_Quit();
+
             TTF_Quit();
             IMG_Quit();
             SDL_Quit();
