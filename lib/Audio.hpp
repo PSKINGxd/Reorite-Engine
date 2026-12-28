@@ -59,6 +59,8 @@ namespace Reorite::Audio{
                 ReoriteLog::ok(log, "Frequency: " + std::to_string(frequency) + " Hz", true, false);
                 ReoriteLog::ok(log, "Channel: " + std::to_string(channel), false, false);
                 ReoriteLog::ok(log, "Format: 0x" + std::to_string(format), false, true);
+            } else{
+                ReoriteLog::warning(log, "Device not Opened");
             }
         }
     
