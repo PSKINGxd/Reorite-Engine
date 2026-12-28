@@ -10,6 +10,8 @@
 #include "helper.hpp"
 #include "lib/initializer.hpp"
 #include "lib/saveload.hpp"
+#include "lib/Audio.hpp"
+#include "image/loadimage.hpp"
 namespace Reorite::Splash{
     static bool Show();
 }
