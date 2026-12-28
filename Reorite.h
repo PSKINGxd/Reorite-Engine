@@ -22,6 +22,7 @@
 #include "input/keyboard.hpp"
 
 // Library Files
+#include "lib/Audio.hpp"
 #include "lib/drawing.hpp"
 #include "lib/saveload.hpp"
 
@@ -38,7 +39,6 @@
 
 // Visual Novel Features File
 #include "VN/Character.hpp"
-#include "VN/Audio.hpp"
 
 namespace Reorite{
     class About{
