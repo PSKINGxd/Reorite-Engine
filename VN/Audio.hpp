@@ -39,6 +39,7 @@ namespace Reorite::Audio{
         }
 
         void Play(int loops = -1){
+            if(!music) return;
             Mix_PlayMusic(music, loops);
         }
 
