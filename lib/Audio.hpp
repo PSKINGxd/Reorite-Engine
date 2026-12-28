@@ -52,6 +52,15 @@ namespace Reorite::Audio{
                 ReoriteLog::ok("Format: 0x" + std::to_string(format), false, true);
             }
         }
+        static void HardwareMusicSupport(std::ofstream &log){
+            int frequency, channel;
+            Uint16 format;
+            if(Mix_QuerySpec(&frequency, &format, &channel)){
+                ReoriteLog::ok(log, "Frequency: " + std::to_string(frequency) + " Hz", true, false);
+                ReoriteLog::ok(log, "Channel: " + std::to_string(channel), false, false);
+                ReoriteLog::ok(log, "Format: 0x" + std::to_string(format), false, true);
+            }
+        }
     
     private:
         Mix_Music* music = nullptr;

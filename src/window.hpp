@@ -88,6 +88,8 @@ namespace Reorite{
             }
             ReoriteLog::ok(hisen, "MIXER INIT Successful");
 
+            Reorite::Audio::Music::HardwareMusicSupport(hisen);
+
             hisen.close();
 
             return true;
