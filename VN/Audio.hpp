@@ -5,23 +5,24 @@
 #include "src/helper.hpp"
 
 namespace Reorite::Audio{
-    static void Stop(){
-            Mix_HaltMusic();
-    }
-
-    static void Pause(){
-        Mix_PauseMusic();
-    }
-
-    static void Resume(){
-        Mix_ResumeMusic();
-    }
-
-    static void Volume(int volume){
-        Mix_VolumeMusic(volume);
-    }
-
     class Music{
+    public:
+        static void Stop(){
+            Mix_HaltMusic();
+        }
+
+        static void Pause(){
+            Mix_PauseMusic();
+        }
+
+        static void Resume(){
+            Mix_ResumeMusic();
+        }
+
+        static void Volume(int volume){
+            Mix_VolumeMusic(volume);
+        }
+    
     private:
         Mix_Music* music = nullptr;
 
