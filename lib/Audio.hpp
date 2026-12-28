@@ -22,6 +22,27 @@ namespace Reorite::Audio{
         static void Volume(int volume){
             Mix_VolumeMusic(volume);
         }
+
+        static void MusicSupport(){
+            int mixersuc = Mix_Init(AudioFlags);
+            if(mixersuc & MIX_INIT_MP3){
+                ReoriteLog::info("MP3 Supported", true, false);
+            } else{
+                ReoriteLog::warning("MP3 Not Supported");
+            } if(mixersuc & MIX_INIT_OGG){
+                ReoriteLog::info("OGG Supported", false, false);
+            } else{
+                ReoriteLog::warning("OGG Not Supported");
+            } if(mixersuc & MIX_INIT_FLAC){
+                ReoriteLog::info("FLAC Supported", false, false);
+            } else{
+                ReoriteLog::warning("FLAC Not Supported");
+            } if(mixersuc & MIX_INIT_WAVPACK){
+                ReoriteLog::info("WACPACK Supported", false, true);
+            } else{
+                ReoriteLog::warning("WAVPACK Not Supported");
+            }
+        }
     
     private:
         Mix_Music* music = nullptr;

@@ -9,6 +9,25 @@
 
 namespace Reorite{
     namespace Image{ /* Load Image from Path to Screen */
+        static void ImageSupport(){
+            int supported = IMG_Init(imageFlags);
+            if(supported & IMG_INIT_JPG){
+                ReoriteLog::info("JPG/JPEG Supported", true, false);
+            } else{
+                ReoriteLog::warning("JPG/JPEG Not Supported");
+            }
+            if(supported & IMG_INIT_PNG){
+                ReoriteLog::info("PNG Supported", false, false);
+            } else{
+                ReoriteLog::warning("PNG Not Supported");
+            }
+            if(supported & IMG_INIT_WEBP){
+                ReoriteLog::info("WEBP Supported", false, true);
+            } else{
+                ReoriteLog::warning("WEBP Not Supported");
+            }
+        }
+
         class Texture{
         private:
             SDL_Surface* image = nullptr;

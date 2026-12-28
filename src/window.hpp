@@ -32,8 +32,6 @@ namespace Reorite{
             
             if(loadConfig) ReoriteSaveLoad::Load();
             if(saveConfig) ReoriteSaveLoad::Save();
-            int imageFlags = IMG_INIT_JPG | IMG_INIT_PNG | IMG_INIT_WEBP;
-            int AudioFlags = MIX_INIT_MP3 | MIX_INIT_OGG | MIX_INIT_FLAC | MIX_INIT_WAVPACK;
 
             SDL_SetMainReady();
             ReoriteLog::start(hisen, "Starting SDL Init");
@@ -46,6 +44,8 @@ namespace Reorite{
                 return false;
             }
             ReoriteLog::ok(hisen, "SDL Init Passed");
+
+            Reorite::Image::ImageSupport();
             
             ReoriteLog::start("Starting IMG(SDL_image) Init");
             if((IMG_Init(imageFlags) & imageFlags) != imageFlags){
@@ -69,6 +69,9 @@ namespace Reorite{
             ReoriteLog::ok(hisen, "TTF Loading Successful");
 
             ReoriteLog::start(hisen, "Starting MIXER Init");
+
+            Reorite::Audio::Music::MusicSupport();
+
             if((Mix_Init(AudioFlags) & AudioFlags) != AudioFlags){
                 ReoriteLog::error(hisen, "Mix Init Failed");
                 hisen.close();
