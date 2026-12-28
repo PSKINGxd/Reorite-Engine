@@ -43,6 +43,15 @@ namespace Reorite::Audio{
                 ReoriteLog::warning("WAVPACK Not Supported");
             }
         }
+        static void HardwareMusicSupport(){
+            int frequency, channel;
+            Uint16 format;
+            if(Mix_QuerySpec(&frequency, &format, &channel)){
+                ReoriteLog::ok("Frequency: " + std::to_string(frequency) + " Hz", true, false);
+                ReoriteLog::ok("Channel: " + std::to_string(channel), false, false);
+                ReoriteLog::ok("Format: 0x" + std::to_string(format), false, true);
+            }
+        }
     
     private:
         Mix_Music* music = nullptr;
