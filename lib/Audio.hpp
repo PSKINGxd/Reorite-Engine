@@ -38,7 +38,7 @@ namespace Reorite::Audio{
             } else{
                 ReoriteLog::warning("FLAC Not Supported");
             } if(mixersuc & MIX_INIT_WAVPACK){
-                ReoriteLog::info("WACPACK Supported", false, true);
+                ReoriteLog::info("WAVPACK Supported", false, true);
             } else{
                 ReoriteLog::warning("WAVPACK Not Supported");
             }
