@@ -1,5 +1,16 @@
 # Reorite Engine Changelog
 
+## Version 0.2.4 - Sound Effects
+### **NEW**
+- Added SFX Player & It's Documentation
+
+### **FIXED**
+- Audio `Unload()` Function
+
+## Version 0.2.3 - Audio Player
+### **NEW**
+- Added Audio Player & It's Documentation
+
 ## Version 0.2.2 - VIDEO PLAYER
 ### **NEW**
 - Removed Video Player from the Engine to make it a Other Repository to avoid Complex Source Code(Sorry to Say)
