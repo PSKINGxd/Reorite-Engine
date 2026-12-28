@@ -23,6 +23,7 @@
 
 // Library Files
 #include "lib/Audio.hpp"
+#include "lib/SFX.hpp"
 #include "lib/drawing.hpp"
 #include "lib/saveload.hpp"
 
