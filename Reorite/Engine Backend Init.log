@@ -8,5 +8,9 @@
 =======================================
 [START] Starting TTF Init
 =======================================
-[OK] TTF Loading Successfult
+[OK] TTF Loading Successful
+=======================================
+[START] Starting MIXER Init
+=======================================
+[OK] MIXER INIT Successful
 =======================================
