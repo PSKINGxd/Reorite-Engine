@@ -76,6 +76,13 @@ namespace Reorite{
                 Reorite::errorCleanup(Mix_GetError());
                 return false;
             }
+            if(Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) != 0){
+                ReoriteLog::error(hisen, "Mix OpenAudio Failed");
+                hisen.close();
+
+                Reorite::errorCleanup(Mix_GetError());
+                return false;
+            }
             ReoriteLog::ok(hisen, "MIXER INIT Successful");
 
             hisen.close();
