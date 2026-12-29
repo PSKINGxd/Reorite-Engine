@@ -16,6 +16,10 @@ This document lists the libraries and tools required to build and work on Reorit
 
 **Purpose:** Font loading and text rendering.
 
+### SDL2_mixer
+
+**Purpose:** Music & SFX Loading & Play.
+
 ### nlohmann/json
 
 **Purpose:** JSON configuration save/load.
@@ -32,6 +36,7 @@ The project uses `nlohmann/json` in its configuration system. Check the reposito
 - SDL2 development files.
 - SDL2_image development files.
 - SDL2_ttf development files.
+- SDL2_mixer development files.
 
 ### Current development environment
 
@@ -42,7 +47,7 @@ The project uses `nlohmann/json` in its configuration system. Check the reposito
 Example package installation in the MSYS2 UCRT64 terminal:
 
 ```bash
-pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-SDL2 mingw-w64-ucrt-x86_64-SDL2_image mingw-w64-ucrt-x86_64-SDL2_ttf
+pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-SDL2 mingw-w64-ucrt-x86_64-SDL2_image mingw-w64-ucrt-x86_64-SDL2_ttf mingw-w64-ucrt-x86_64-SDL2_mixer
 ```
 
 Package availability and names may change; consult the MSYS2 package repository if the command no longer matches your environment.
@@ -52,7 +57,7 @@ Package availability and names may change; consult the MSYS2 package repository 
 For a Windows MSYS2 UCRT64 build using image and font features:
 
 ```bash
-g++ main.cpp -o Reorite.exe -std=c++17 -mconsole -I . -lmingw32 -lSDL2_image -lSDL2_ttf -lSDL2
+g++ main.cpp -o Reorite.exe -std=c++17 -mconsole -I . -lmingw32 -lSDL2_image -lSDL2_ttf -lSDL2_mixer -lSDL2
 ```
 
 This is an example for the current development environment. Other platforms and toolchains may require different compiler and linker flags.
