@@ -40,16 +40,16 @@ The following list is a roadmap, not a promise of scheduled releases.
 - [ ] Character management
 - [ ] Background management
 - [ ] Scene management
-- [ ] Audio system
+- [x] Audio system
 - [ ] Save and load game progress
 
 ### Engine Improvements
 
 - [ ] Cross-platform build verification
-- [ ] Improved configuration system
+- [x](little bit) Improved configuration system
 - [ ] Performance improvements
 - [ ] API documentation expansion
-- [ ] Build-system setup (CMake)
+- [x] Build-system setup (CMake)
 
 ## 3. Long-Term Goals
 
