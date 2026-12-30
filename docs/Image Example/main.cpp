@@ -8,7 +8,7 @@ int main(){
     Reorite::Window::height = 600;
 
     // System Configuration
-    Reorite::System::GPU = true;
+    Reorite::System::renderer = Reorite::System::RendererType::Accelerated;
     Reorite::System::Vsync = true;
 
     // Initialize Engine
