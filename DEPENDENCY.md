@@ -74,7 +74,7 @@ Reorite has moved away from a Windows-specific message-box API and uses SDL's me
 
 ## Build System
 
-- CMake: planned.
-- Current documented build example: manual compiler invocation using MSYS2 UCRT64.
+- CMake: completed.
+- Current documented build example: manual compiler invocation using MSYS2 UCRT64(If this dosen't work don't panik use CMake instead(It's verified by the [Creator](https://guns.lol/pskingxd))).
 
 A cross-platform build configuration should be added and tested before claiming consistent build support across operating systems.
