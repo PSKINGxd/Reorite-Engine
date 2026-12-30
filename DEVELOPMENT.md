@@ -22,7 +22,6 @@ Checklist items describe the project's intended development status. They should 
 - [x] Mouse input support (see current implementation)
 - [ ] Improved error handling and resource cleanup
 - [ ] Renderer optimization
-- [ ] Cross-platform build and runtime verification
 
 ## 2. Planned Features
 
@@ -37,7 +36,7 @@ The following list is a roadmap, not a promise of scheduled releases.
 ### Visual Novel Systems
 
 - [ ] Dialogue system improvements
-- [ ] Character management
+- [x] Character management
 - [ ] Background management
 - [ ] Scene management
 - [x] Audio system
@@ -47,8 +46,6 @@ The following list is a roadmap, not a promise of scheduled releases.
 
 - [ ] Cross-platform build verification
 - [x](little bit) Improved configuration system
-- [ ] Performance improvements
-- [ ] API documentation expansion
 - [x] Build-system setup (CMake)
 
 ## 3. Long-Term Goals
@@ -66,7 +63,7 @@ The following list is a roadmap, not a promise of scheduled releases.
 - Reorite currently uses SDL2 for window management and rendering.
 - SDL2_image is used for image loading.
 - SDL2_ttf is used for font rendering.
-- Image resources should be loaded once and reused during rendering where practical.
+- SDL2_mixer is used for Audio System.
 - Resources that depend on the renderer should be released before renderer shutdown.
 - Avoid destroying the same SDL resource more than once. Keep global resource pointers synchronized with resource destruction.
 
@@ -98,16 +95,15 @@ The following list is a roadmap, not a promise of scheduled releases.
 - `image/` contains image-loading functionality.
 - `fonts/` contains font functionality.
 - `input/` contains keyboard and mouse input functionality.
+- `VN/` contains VN Features.
+- `third_party/` contains folders/files taken from other sources
 - `Reorite.h` acts as the main public header.
 
 ## 5. Development Policy
 
 - Keep the code readable and maintainable.
 - Avoid unnecessary complexity.
-- Test features before integrating them into the main repository.
-- Keep documentation updated when APIs change.
 - Prefer stable implementations over rushing new features.
-- Do not mark a platform as supported until it has been built and tested there.
 
 ## 6. Version History
 
