@@ -17,8 +17,8 @@ inline static const char* Lname = "Reorite Backend"; // char* Renderer Name
 inline static SDL_Window* window = nullptr;
 inline static SDL_Renderer* renderer = nullptr;
 
-int imageFlags = IMG_INIT_JPG | IMG_INIT_PNG | IMG_INIT_WEBP;                   
-int AudioFlags = MIX_INIT_MP3 | MIX_INIT_OGG | MIX_INIT_FLAC | MIX_INIT_WAVPACK;
+inline int imageFlags = IMG_INIT_JPG | IMG_INIT_PNG | IMG_INIT_WEBP;                   
+inline int AudioFlags = MIX_INIT_MP3 | MIX_INIT_OGG | MIX_INIT_FLAC | MIX_INIT_WAVPACK;
 
 namespace Reorite{ /* Gives Useful Reorite Engine Functions */
     static void msgBoxA(const char* msg = "ERROR", SDL_MessageBoxFlags type = EngERROR){ /* Message Box */
