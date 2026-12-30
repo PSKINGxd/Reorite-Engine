@@ -28,10 +28,6 @@ extern "C" {
 
 // Reorite Engine Splash Screen
 namespace Reorite::Splash {
-
-    // Video displayed during Engine startup.
-    inline const char* VideoPath = Reorite::System::SplashVideoPath;
-
     // Play the splash video using the Engine's existing SDL Renderer.
     static inline bool Show() {
 
@@ -154,7 +150,7 @@ namespace Reorite::Splash {
             }
 
             // Check Video Path
-            if (!VideoPath) {
+            if (!Reorite::System::SplashVideoPath;) {
                 Fail("Splash video path is null.");
                 break;
             }
