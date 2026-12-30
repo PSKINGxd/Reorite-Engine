@@ -26,6 +26,12 @@ This document lists the libraries and tools required to build and work on Reorit
 
 The project uses `nlohmann/json` in its configuration system. Check the repository's source and bundled headers for the exact integration.
 
+### FFmpeg(internally & Already Included)
+
+**Purpose:** Splash Screen uses FFmpeg to show Intro Screen
+
+The project uses FFmpeg for Splash Screen Advance User can also use it to make a Video Player System :)
+
 ## Build Requirements
 
 - C++17 or newer.
