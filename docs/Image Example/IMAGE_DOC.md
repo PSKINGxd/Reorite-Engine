@@ -2,7 +2,7 @@
 
 Reorite provides a basic image texture API using SDL2 and SDL2_image.
 
-The image loading module allows developers to load PNG images and render them inside the Reorite application loop.
+The image loading module allows developers to load PNG/JPG/JPEG/WEBP images and render them inside the Reorite application loop.
 
 ## Contents
 
@@ -45,10 +45,10 @@ The image module is included through the main header:
 #include "Reorite.h"
 ```
 
-During `Reorite::Start::Init()`, the engine initializes PNG support using:
+During `Reorite::Start::Init()`, the engine initializes PNG/JPG/WEBP support using:
 
 ```cpp
-IMG_Init(IMG_INIT_PNG);
+IMG_Init(imgFlags); //variable is in `helper.hpp` file
 ```
 
 If image initialization fails, `Start::Init()` returns `false`.
@@ -234,9 +234,9 @@ int main(){
 | Format | Current Status |
 |---|---|
 | PNG | Initialized and intended to be supported. |
-| JPEG | Not currently initialized by the engine. |
+| JPEG | Initialized and Intended to be Supported. |
 | BMP | Not documented as a supported engine feature. |
-| GIF | Not currently supported by this API. |
+| GIF | supported by this API but no function is maded for this |
 
 ## 8. Important Notes
 
