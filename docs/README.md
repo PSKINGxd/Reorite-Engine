@@ -138,7 +138,7 @@ int main(){
 
         Reorite::Update();
 
-        Reorite::Draw::Rectangle(100, 100, 200, 100);
+        Reorite2D::Draw::Rectangle(100, 100, 200, 100);
 
         Reorite::Render();
     }
