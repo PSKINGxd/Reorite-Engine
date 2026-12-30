@@ -212,7 +212,7 @@ Reorite provides renderer configuration through `Reorite::System::Renderer` and 
 | Variable | Type | Default | Description |
 |---|---|---|---|
 | `Reorite::System::renderer` | `RendererType` | `Software` | Selects between hardware-accelerated and software rendering. |
-| `Reorite::System::Vsync` | `bool` | `true` | Requests synchronized frame presentation. |
+| `Reorite::System::Vsync` | `bool` | `false` | Requests synchronized frame presentation. |
 
 ### RendererType
 
