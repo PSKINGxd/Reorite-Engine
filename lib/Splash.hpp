@@ -150,7 +150,7 @@ namespace Reorite::Splash {
             }
 
             // Check Video Path
-            if (!Reorite::System::SplashVideoPath;) {
+            if (!Reorite::System::SplashVideoPath) {
                 Fail("Splash video path is null.");
                 break;
             }
@@ -161,7 +161,7 @@ namespace Reorite::Splash {
 
             int result = avformat_open_input(
                 &format,
-                VideoPath,
+                Reorite::System::SplashVideoPath,
                 nullptr,
                 nullptr
             );
@@ -517,7 +517,7 @@ namespace Reorite::Splash {
             startCounter = SDL_GetPerformanceCounter();
 
             std::cout << "[Reorite Splash] Playing: "
-                      << VideoPath << std::endl;
+                      << Reorite::System::SplashVideoPath << std::endl;
 
             // -------------------------------------------------
             // 11. Splash Playback Loop
