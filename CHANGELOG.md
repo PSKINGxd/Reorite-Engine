@@ -1,5 +1,11 @@
 # Reorite Engine Changelog
 
+## Version 0.2.5 - FIXES
+### **FIXED**
+- Corrected [Documentation](./docs/) Related Things
+- Corrected [DEPENDENCIES](DEPENDENCY.md)
+- Corrected [DEVELOPMENT](DEVELOPMENT.md)
+
 ## Version 0.2.4 - Sound Effects
 ### **NEW**
 - Added SFX Player & It's Documentation
