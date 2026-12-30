@@ -152,7 +152,8 @@ namespace Reorite{
     static void cleanup(){ /* Standard Cleanup, If you have Condition where Code can error or return false use `Reorite::errorCleanup()` function */
         Mix_HaltMusic();
         Mix_CloseAudio();
-        
+        Mix_Quit();
+
         SDL_DestroyRenderer(renderer);
         SDL_DestroyWindow(window);
         renderer =nullptr;
