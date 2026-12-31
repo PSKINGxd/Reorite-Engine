@@ -23,9 +23,11 @@ See [Development](DEVELOPMENT.md) to see what is on planned, what is completed &
 Reorite Engine Comes under the MIT License see the [License file](LICENSE) to read full LICENSE
 
 ## Team
-- Solo Developer working in this Engine writing a Visual Novel Engine in C++ But with it's own Mind
+- Duo Developer working in this Engine writing a Visual Novel Engine in C++ But with our's own Mind
 
 ## Thank You
 ### **[PSKiNGxd](https://guns.lol/pskingxd)** - To Make This Idea a Real Project
+
+### **[AbsolxteAnsh](https://guns.lol/absolxteansh)** - To Collaborate & Make Bugs Fixed Out
 
 > ***Write your Idea in C++. Build it your way. Reorite handles the rest*** *(Early to Say but will true in Future🥰)*
