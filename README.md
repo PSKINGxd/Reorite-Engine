@@ -20,7 +20,7 @@ Check [Dependencies File](DEPENDENCY.md) to see what is Needed to be Installed i
 See [Development](DEVELOPMENT.md) to see what is on planned, what is completed & what is going to come out
 
 ## License
-Reorite Engine Comes under the MIT License see the [License file](LICENSE) to read full LICENSE
+Reorite Engine Comes under the MIT License see the [License file](LICENSE) to read full LICENSE. Third-Party tools are not in MIT. See Theirs.
 
 ## Team
 - Duo Developer working in this Engine writing a Visual Novel Engine in C++ But with our's own Mind
